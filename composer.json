@@ -1,6 +1,5 @@
 {
     "name": "benlinova/linobase",
     "type": "drupal-theme",
-    "description": "Drupal 10 theme for Linova sites",
-    "version": "v1.2.1"
+    "description": "Drupal 11 theme for Linova sites"
 }

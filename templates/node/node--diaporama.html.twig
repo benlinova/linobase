@@ -72,10 +72,11 @@
  * @ingroup themeable
  */
 #}
+NODE DIAPO
 <article{{ attributes.addClass('display-grid') }}>
         <div class="swiper-content">
             <div class="swiper-wrapper-img">
-            {{ content.field_image }}
+                {{ content.field_image.1}}
             </div>
             <div class="swiper-desc">
                 {{ content|without('field_image') }}
