@@ -1,4 +1,9 @@
 @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+@media (max-width: 992px) {
+  ul.navbar-nav {
+    width: 100%;
+  }
+}
 ul.navbar-nav .dropdown-item.active,
 ul.navbar-nav .dropdown-item:active {
   background: #1a7897;

@@ -1,22 +1,28 @@
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+/* ============================
+   VARIABLES SCSS & CSS
+   ============================ */
+/* ---- Fonts ---- */
+/* ---- Couleurs ---- */
+/* ---- Typographie ---- */
+/* ---- Espacements ---- */
 .swiper-pagination {
   position: static;
 }
 
 .swiper-pagination-bullet-active {
-  background: #0b3340 !important;
+  background: #360675 !important;
 }
 
 .swiper-button-next,
 .swiper-container-rtl .swiper-button-prev {
-  background-image: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27 44'><path d='M27,22L27,22L5,44l-2.1-2.1L22.8,22L2.9,2.1L5,0L27,22L27,22z' fill='#0b3340'/></svg>") !important;
-  color: #0b3340;
+  background-image: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27 44'><path d='M27,22L27,22L5,44l-2.1-2.1L22.8,22L2.9,2.1L5,0L27,22L27,22z' fill='#360675'/></svg>") !important;
+  color: #360675;
 }
 
 .swiper-button-prev,
 .swiper-container-rtl .swiper-button-next {
-  background-image: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27 44'><path d='M0,22L22,0l2.1,2.1L4.2,22l19.9,19.9L22,44L0,22L0,22L0,22z' fill='#0b3340'/></svg>") !important;
-  color: #0b3340;
+  background-image: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27 44'><path d='M0,22L22,0l2.1,2.1L4.2,22l19.9,19.9L22,44L0,22L0,22L0,22z' fill='#360675'/></svg>") !important;
+  color: #360675;
 }
 
 .swiper {
@@ -27,7 +33,7 @@
 
 .swiper-container {
   width: 100%;
-  height: 400px;
+  height: auto;
   display: grid;
 }
 
@@ -62,6 +68,15 @@
 }
 .swiper-desc .btn {
   margin-top: 10px;
+}
+
+.swiper-one-node-desc {
+  z-index: 800;
+  background-color: rgba(0, 0, 0, 0.6);
+  width: 100%;
+  text-align: center;
+  padding: 10px;
+  color: white;
 }
 
 .swiper {

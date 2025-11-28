@@ -6,7 +6,7 @@ global-styling:
   dependencies:
     - bootstrap5/global-styling
     - linobase/fontawesome
-    - linobase/menus  
+    - linobase/menus
 global-linova:
   css:
     theme:
@@ -24,31 +24,25 @@ gsap:
     'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js': {type: external}
     'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollToPlugin.min.js': {type: external}
     'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js': {type: external}  
-masonry:
-  version: 4.4.2
-  js:
-      libs/masonry/masonry.pkgd.min.js: {} 
-      js/linobase.masonry.js: {}
-  dependencies:
-    - core/drupal
+
 swiper:
-  version: 4.4.6
+  version: 12.0
   css:
     theme:
-      https://unpkg.com/swiper@8/swiper-bundle.min.css: {}
+      https://unpkg.com/swiper@12/swiper-bundle.min.css: {}
       css/swiper.css: {}
   js:
-    https://unpkg.com/swiper@8/swiper-bundle.min.js: { type: external, minified: true }
+    https://unpkg.com/swiper@12/swiper-bundle.min.js: { type: external, minified: true }
   dependencies:
-    - core/jquery
     - core/drupal
-    - core/once    
+    - core/once
 global-scripting:
   version: 1.1
   js:
     js/linobase.custom.js: {}
   dependencies:
     - linobase/swiper
+    - linobase/gsap
 glightbox:
   version: 3.1.0
   css:

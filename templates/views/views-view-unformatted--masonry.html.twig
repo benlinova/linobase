@@ -17,15 +17,11 @@
  * @ingroup themeable
  */
 #}
-{% block attach %}
-
-{{ attach_library('linobase/masonry') }}
-{% endblock %}
 {% if title %}
   <h3>{{ title }}</h3>mas
 {% endif %}
 <div class="masonry-grid">
-    <div class="grid-sizer"></div>
+
 {% for row in rows %}
   {%
     set row_classes = [
@@ -39,3 +35,4 @@
   </div>
 {% endfor %}
 </div>
+<div class="clearfix"></div>

@@ -1,0 +1,86 @@
+CartoDB.Positron:
+  label: "CartoDB Positron (clair)"
+  urlTemplate: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png"
+  options:
+    attribution: '&copy; <a href="https://carto.com/">Carto</a> &copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>'
+    maxZoom: 19
+
+CartoDB.DarkMatter:
+  label: "CartoDB Dark Matter (sombre)"
+  urlTemplate: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png"
+  options:
+    attribution: '&copy; <a href="https://carto.com/">Carto</a> &copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>'
+    maxZoom: 19
+
+Esri.WorldImagery:
+  label: "Esri Satellite"
+  urlTemplate: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+  options:
+    attribution: "Tiles &copy; Esri &mdash; Source: Esri, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), TomTom, 2024"
+    maxZoom: 18
+
+Linova.Custom:
+  label: "Linova (violet & turquoise)"
+  urlTemplate: "https://api.maptiler.com/maps/basic/style.json?key=VOTRE_CLE_MAPTILER"
+  type: "vector"
+  options:
+    style: |
+      {
+        "version": 8,
+        "sources": {
+          "openmaptiles": {
+            "type": "vector",
+            "url": "https://api.maptiler.com/tiles/v3/tiles.json?key=VOTRE_CLE_MAPTILER"
+          }
+        },
+        "layers": [
+          {
+            "id": "background",
+            "type": "background",
+            "paint": {
+              "background-color": "#ffffff"
+            }
+          },
+          {
+            "id": "water",
+            "type": "fill",
+            "source": "openmaptiles",
+            "source-layer": "water",
+            "paint": {
+              "fill-color": "#00A4AF"
+            }
+          },
+          {
+            "id": "roads",
+            "type": "line",
+            "source": "openmaptiles",
+            "source-layer": "transportation",
+            "paint": {
+              "line-color": "#5E3372",
+              "line-width": 1
+            }
+          },
+          {
+            "id": "buildings",
+            "type": "fill",
+            "source": "openmaptiles",
+            "source-layer": "building",
+            "paint": {
+              "fill-color": "#5E3372",
+              "fill-opacity": 0.2
+            }
+          },
+          {
+            "id": "boundaries",
+            "type": "line",
+            "source": "openmaptiles",
+            "source-layer": "boundary",
+            "paint": {
+              "line-color": "#00A4AF",
+              "line-width": 1
+            }
+          }
+        ]
+      }
+    attribution: '© MapTiler © OpenStreetMap contributors'
+    maxZoom: 19

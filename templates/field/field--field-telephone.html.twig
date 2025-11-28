@@ -41,6 +41,9 @@
 {%
   set classes = [
     'field',
+    'fs-4',
+    'text-light',
+    'shake-trigger',
     'field--name-' ~ field_name|clean_class,
     'field--type-' ~ field_type|clean_class,
     'field--label-' ~ label_display,
@@ -57,12 +60,12 @@
   {% if multiple %}
     <div{{ attributes.addClass(classes, 'field--items') }}>
       {% for item in items %}
-        <div{{ item.attributes.addClass('field--item') }}><i class="fas fa-phone "></i> {{ item.content }}</div>
+        <div{{ item.attributes.addClass('btn btn-lg btn-success text-dark fw-bold') }}><i class="fas fa-phone shake "></i> {{ item.content }}</div>
       {% endfor %}
     </div>
   {% else %}
     {% for item in items %}
-      <div{{ attributes.addClass(classes, 'field--item') }}><i class="fas fa-phone "></i> {{ item.content }}</div>
+      <div{{ attributes.addClass(classes,'btn btn-lg btn-success text-dark fw-bold') }}><i class="fas fa-phone shake"></i> {{ item.content }}</div>
     {% endfor %}
   {% endif %}
 {% else %}
@@ -72,7 +75,7 @@
       <div class="field--items">
     {% endif %}
     {% for item in items %}
-      <div{{ item.attributes.addClass('field--item') }}><i class="fas fa-phone"></i> {{ item.content }}</div>
+      <div{{ item.attributes.addClass('btn btn-lg btn-success text-dark fw-bold') }}><i class="fas fa-phone shake"></i> {{ item.content }}</div>
     {% endfor %}
     {% if multiple %}
       </div>

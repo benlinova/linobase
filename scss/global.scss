@@ -41,3 +41,11 @@ img.align-left {
     height: auto;
   } 
   
+.shake-trigger:hover {
+  .shake {
+    /* Start the shake animation and make the animation last for 0.5 seconds */
+    animation: wobble 0.5s;
+    /* When the animation is finished, start again */
+    animation-iteration-count: infinite;
+  }
+}

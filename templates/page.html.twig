@@ -69,16 +69,20 @@ set footer_classes = ' ' ~
 <header>
     <div class="container">
         {% if page.header_right  %}
-            <div class="row">
+            <div class="row mb-2 mt-3">
                 <div class="col-md-8">
-                {% endif %} 
-                {{ page.header }}
-                {% if page.header_right  %}
-                </div><!-- .col-8 -->
+        
+                    {{ page.header }}
+                
+                </div> <!-- .col-md-8 -->
                 <div class="col-md-4">
                     {{ page.header_right }}
                 </div>
-            </div><!-- .row -->
+            </div> <!-- .row -->
+        {% else %}
+            <div class="mb-2 mt-3">
+                {{ page.header }}
+            </div>  <!-- .mb-3 mt-3 -->
         {% endif %} 
 
     </div>
@@ -181,6 +185,7 @@ set footer_classes = ' ' ~
         <div class="pre-footer">
             <div class="{{ container }}">
                 {{ page.pre_footer }}
+                
             </div>
         </div>
     {% endblock %}

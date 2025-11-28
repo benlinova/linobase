@@ -72,14 +72,16 @@
  * @ingroup themeable
  */
 #}
-NODE DIAPO
-<article{{ attributes.addClass('display-grid') }}>
-        <div class="swiper-content">
-            <div class="swiper-wrapper-img">
-                {{ content.field_image.1}}
-            </div>
-            <div class="swiper-desc">
-                {{ content|without('field_image') }}
-            </div>
-        </div>
+{{ attach_library('linobase/linobaseSwiper') }}
+<article {{ attributes.addClass('mySwiper', 'swiper') }}>
+  
+    <div class="swiper-wrapper">
+  
+    {{ content.field_images }}
+    </div>
+    <div class="swiper-one-node-desc">{{ content|without('field_images') }}</div>
+  
+  <div class="swiper-pagination"></div>
+  <div class="swiper-button-next"></div>
+  <div class="swiper-button-prev"></div>
 </article>

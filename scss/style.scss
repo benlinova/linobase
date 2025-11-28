@@ -1,23 +1,37 @@
-@import "variables.scss";
+@import "_custom.scss";
 
 //@import 'swiper.scss';
-@import "editor.scss";
+@import "_editor.scss";
 
 :root {
-  --bs-heading-color: #{$color1};
+  --bs-heading-color: #{$primary};
+
+  /* Palette personnalisée */
+  --color-primary: #{$primary};
+  --color-secondary: #{$secondary};
+  --color-success: #{$success};
+
+  /* Bootstrap variables CSS */
+  --bs-primary: var(--color-primary);
+  --bs-secondary: var(--color-secondary);
+  --bs-success: var(--color-success);
+  --bs-success-rgb: var(--color-success-rgb);
+  --bs-danger: var(--color-danger);
+
+  --bs-bg-opacity: 1;
 }
 
-$color1light: scale-color($color1, $lightness: 20%);
-$color1Ulight: scale-color($color1, $lightness: 70%);
+$primarylight: scale-color($primary, $lightness: 20%);
+$primaryUlight: scale-color($primary, $lightness: 70%);
 
 .color-inverse .btn-primary,
 .color-inverse a.btn-primary {
   --bs-btn-bg: white;
-  --bs-btn-color: #{$color1};
-  --bs-btn-border-color: darken(#{$color1}, 0.1);
-  --bs-btn-hover-color: #{$color1};
-  --bs-btn-hover-bg: #{$color1Ulight};
-  --bs-btn-hover-border-color: #{color1Ulight};
+  --bs-btn-color: #{$primary};
+  --bs-btn-border-color: darken(#{$primary}, 0.1);
+  --bs-btn-hover-color: #{$primary};
+  --bs-btn-hover-bg: #{$primaryUlight};
+  --bs-btn-hover-border-color: #{primaryUlight};
   --bs-btn-focus-shadow-rgb: 49, 132, 253;
   --bs-btn-active-color: #fff;
   --bs-btn-active-bg: #0a58ca;
@@ -28,19 +42,19 @@ $color1Ulight: scale-color($color1, $lightness: 70%);
   --bs-btn-disabled-border-color: #0d6efd;
 }
 .btn-primary {
-  --bs-btn-bg: #{$color1};
-  --bs-btn-border-color: darken(#{$color1}, 0.1);
-  --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: #{$color1light};
-  --bs-btn-hover-border-color: #{color1light};
-  --bs-btn-focus-shadow-rgb: 49, 132, 253;
-  --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: #0a58ca;
-  --bs-btn-active-border-color: #0a53be;
-  --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
-  --bs-btn-disabled-color: #fff;
-  --bs-btn-disabled-bg: #0d6efd;
-  --bs-btn-disabled-border-color: #0d6efd;
+  // --bs-btn-bg: #{$color-primary};
+  // --bs-btn-border-color: darken(#{$color-primary}, 0.1);
+  // --bs-btn-hover-color: #fff;
+  // --bs-btn-hover-bg: #{$color-primarylight};
+  // --bs-btn-hover-border-color: #{color1light};
+  // --bs-btn-focus-shadow-rgb: 49, 132, 253;
+  // --bs-btn-active-color: #fff;
+  // --bs-btn-active-bg: #0a58ca;
+  // --bs-btn-active-border-color: #0a53be;
+  // --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+  // --bs-btn-disabled-color: #fff;
+  // --bs-btn-disabled-bg: #0d6efd;
+  // --bs-btn-disabled-border-color: #0d6efd;
   position: relative;
   i {
     margin-left: 4px;
@@ -53,7 +67,7 @@ $color1Ulight: scale-color($color1, $lightness: 70%);
   }
 }
 body {
-  background-color: #dbdbdb;
+  background-color: transparent;
 
   margin-top: 0px;
   height: auto;
@@ -66,7 +80,7 @@ h2,
 h3 {
   color: var(--bs-heading-color);
   a {
-    color: $color1;
+    color: $primary;
   }
 }
 
@@ -74,11 +88,8 @@ h2.title {
   margin-top: 50px;
   margin-bottom: 40px;
   text-align: center;
-
   text-transform: uppercase;
-
   letter-spacing: 1px;
-
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   grid-template-rows: 16px 0;
@@ -87,7 +98,7 @@ h2.title {
   &:after {
     content: " ";
     display: block;
-    border-bottom: 2px solid $color1;
+    border-bottom: 2px solid $primary;
     background-color: none;
   }
 }
@@ -131,7 +142,7 @@ div.region-navigation {
   }
 }
 .badge-infos-contact {
-  color: $color1;
+  color: $primary;
   background-color: #e3e9ec;
   padding: 20px 10px;
   margin-top: 5px;
@@ -144,7 +155,15 @@ div.region-navigation {
 
   .field--name-field-titre- {
     font-weight: bold;
-    color: $color1;
+    color: $primary;
+  }
+}
+.node--type-information-du-site.node--view-mode-bloc {
+  .field--name-field-horaires {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    font-size: 1.2rem;
   }
 }
 
@@ -152,7 +171,7 @@ div.region-navigation {
   background: #e3e9ec;
   padding: 10px 0px;
   margin-top: 30px;
-  color: $color1;
+  color: $primary;
 }
 footer.footer,
 .pre-footer {
@@ -178,12 +197,12 @@ footer.footer,
 h2.brand {
   a {
     text-decoration: none;
-    color: $color1;
+    color: $primary;
   }
 }
 
 .banner-wrapper {
-  border-bottom: 3px solid $color1;
+  border-bottom: 3px solid $primary;
   padding-top: 70px;
   padding-bottom: 70px;
   background: url("../img/img-bg-top.jpg") no-repeat center center;
@@ -214,12 +233,11 @@ article.node-teaser {
 
 div.social-links {
   ul.linkicon {
-
     display: flex;
     flex-direction: row;
     justify-content: center;
     list-style: none;
-    
+
     margin: 0px;
     padding: 0px;
     li {
@@ -230,22 +248,24 @@ div.social-links {
         color: white;
         padding: 10px;
         transition: background-color 0.4s;
-        background-color: $color1;
+        background-color: $primary;
         width: 100%;
         display: block;
         text-align: center;
         &:hover {
-          background-color: darken($color1, 10);
+          background-color: darken($primary, 10);
         }
       }
     }
   }
 }
-
+.toolbar-oriented .toolbar-bar {
+  z-index: 1102;
+}
 div.side-collapse-wrapper {
   top: 200px;
   position: fixed;
-  z-index: 1000;
+  z-index: 1100;
   .collapse-btn-horizontal {
     border-bottom-left-radius: 0px;
     border-top-left-radius: 0px;
@@ -258,7 +278,7 @@ div.side-collapse-wrapper {
       flex-direction: column;
       width: 70px;
       li {
-        margin:0;
+        margin: 0;
         box-shadow: none;
         &:first-child {
           a {
@@ -301,16 +321,16 @@ div.side-collapse-wrapper {
 div#sliding-popup,
 div#sliding-popup .eu-cookie-withdraw-banner,
 .eu-cookie-withdraw-tab {
-  background: $color1;
+  background: $primary;
   padding-top: 10px;
   button.button {
     background: white;
-    color: $color1;
+    color: $primary;
     &.decline-button {
       background-color: rgba(255, 255, 255, 0.9);
     }
     &:hover {
-      $color: black;
+      color: black;
     }
   }
 }
@@ -338,17 +358,24 @@ div#sliding-popup .eu-cookie-withdraw-banner,
   }
 }
 
-/*** MASONRY **/
+/*** MASONRY remplacement de la lib javaScript**/
 .masonry-grid {
-  margin: 0 auto;
+  columns: 4;
+  .grid-item {
+    break-inside: avoid;
+    
+  }
 }
-.gutter-sizer {
-  width: 0%;
+@media (max-width: 768px) {
+  .masonry-grid {
+    columns: 2;
+  }
 }
-.grid-item {
-  width: 350px;
+@media (max-width: 425px) {
+  .masonry-grid {
+    columns: 1;
+  }
 }
-
 /** ARTICLE / ACTUS **/
 .visuel-cover {
   width: 100%;
@@ -415,7 +442,7 @@ article.node--type-nos-metiers {
   &.node--view-mode-teaser {
     height: 100%;
     color: white;
-    background: $color1;
+    background: $primary;
     border: 3px solid white;
     border-radius: 5px;
     transition: all ease 0.2s;
@@ -435,7 +462,7 @@ article.node--type-nos-metiers {
       transition: all ease 0.2s;
 
       svg {
-        fill: $color2;
+        fill: $secondary;
         max-width: 100%;
         transition: all ease 0.2s;
       }
@@ -455,10 +482,10 @@ article.node--type-nos-metiers {
   .field--name-field-icone {
     border-radius: 50px;
     width: auto;
-    background-color: $color1;
+    background-color: $primary;
     svg {
       padding: 30px;
-      fill: $color2;
+      fill: $secondary;
       max-width: 100%;
     }
   }
@@ -476,10 +503,10 @@ article.node--type-nos-metiers {
       padding: 30px 20px;
       max-width: 80%;
     }
-    margin: 10vh 0 10vh 0;
+    margin: 5vh 0 5vh 0;
     position: relative;
-    padding-top: 10%;
-    padding-bottom: 10%;
+    padding-top: 5vh;
+    padding-bottom: 5vh;
     height: 100%;
     width: 100%;
     display: flex;
@@ -504,13 +531,13 @@ a.effect-hover > span {
   }
 }
 
-$hover: $color1;
+$hover: $primary;
 .effect-hover {
   display: inline-block;
   overflow: hidden;
   background: rgba(255, 255, 255, 0.7);
   &:hover {
-    background: rgba($color1, 0.7);
+    background: rgba($primary, 0.7);
     span {
       color: white;
     }
@@ -556,5 +583,72 @@ $hover: $color1;
   &:hover > span:before,
   &:hover > span:after {
     transform: translate(0, 0);
+  }
+}
+
+/*** GOOGLE REVIEWS ***/
+.block-googlereviews {
+  .reviews-container {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .review-container {
+    flex-direction: column;
+    width: 19%;
+    padding: 0 8px;
+    padding-top: 6px;
+    padding-bottom: 0px;
+    transition: padding 0.3s ease-in-out;
+    &:hover {
+      padding-top: 0px;
+      padding-bottom: 6px;
+    }
+    @media (max-width: 1260px) {
+      width: 19%;
+    }
+    @media (max-width: 960px) {
+      width: 33%;
+    }
+    @media (max-width: 760px) {
+      width: 100%;
+    }
+    a {
+      color: white;
+    }
+    .review-inner {
+      height: 100%;
+      border-radius: 5px;
+      border-radius: 5px;
+      background: rgba(white, 0.2);
+      padding: 10px 20px;
+    }
+    .review-author-image {
+      width: 50px;
+      img {
+        width: 100%;
+      }
+    }
+    .review-rating {
+      flex-direction: column;
+    }
+    .review-text {
+      max-height: 100px;
+      overflow-y: auto;
+      scrollbar-color: $primary rgba($primary, 0.2);
+      scrollbar-width: thin;
+    }
+    svg.stars-background {
+      visibility: hidden;
+    }
+    .review-date {
+      margin: 0px;
+    }
+  }
+}
+.googlereviews-ratings-container {
+  display: flex;
+  flex-direction: column;
+  a {
+    color: white;
   }
 }

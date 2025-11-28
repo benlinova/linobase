@@ -44,7 +44,7 @@
   ]
 %}
 {% 
-set classes_wrapper = ['masonry-grid']
+set classes_wrapper = ['masonry-grid-diapo','masonry-grid-img']
 %}
 
 {{ attach_library('linobase/masonry') }}
@@ -60,4 +60,3 @@ set classes_wrapper = ['masonry-grid']
       <div{{ attributes }}>{{ item.content }}</div>
     {% endfor %}
   {% endif %}
-
