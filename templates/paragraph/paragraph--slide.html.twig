@@ -1,0 +1,43 @@
+{# themes/custom/linobase/templates/paragraph/paragraph--slide.html.twig #}
+
+{% set has_title = content.field_title is defined and content.field_title|render|striptags|trim != '' %}
+{% set has_texte = content.field_texte is defined and content.field_texte|render|striptags|trim != '' %}
+{% set has_link = content.field_link is defined and content.field_link|render|striptags|trim != '' %}
+
+<div{{ attributes.addClass('lb-slide', 'swiper-slide') }}>
+  <figure class="lb-slide__figure">
+
+    <div class="lb-slide__media">
+      {% if content.field_media_image is defined and content.field_media_image %}
+        {{ content.field_media_image }}
+      {% elseif content.field_image is defined and content.field_image %}
+        {{ content.field_image }}
+      {% endif %}
+    </div>
+
+    {% if has_title or has_texte or has_link %}
+      <figcaption class="lb-slide__caption">
+
+        {% if has_title %}
+          <h3 class="lb-slide__title">
+            {{ content.field_title }}
+          </h3>
+        {% endif %}
+
+        {% if has_texte %}
+          <div class="lb-slide__texte">
+            {{ content.field_texte }}
+          </div>
+        {% endif %}
+
+        {% if has_link %}
+          <div class="lb-slide__link">
+            {{ content.field_link }}
+          </div>
+        {% endif %}
+
+      </figcaption>
+    {% endif %}
+
+  </figure>
+</div>

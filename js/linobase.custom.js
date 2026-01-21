@@ -1,26 +1,4 @@
 (function (Drupal, once) {
-  Drupal.behaviors.linobaseSwiper = {
-    attach(context) {
-      once("linobase-swiper", ".swiper", context).forEach(function (swiperEl) {
-        swiper = new Swiper(swiperEl, {
-          //spaceBetween: 30,
-          autoplay: {
-            delay: 25000,
-          },
-          navigation: {
-            nextEl: ".swiper-button-next",
-            prevEl: ".swiper-button-prev",
-          },
-          pagination: {
-            el: ".swiper-pagination",
-            clickable: true,
-          },
-        });
-      });
-    },
-  };
-})(Drupal, once);
-(function (Drupal, once) {
   Drupal.behaviors.initJSLinobase = {
     attach: function (context, settings) {
       // En option si ce n’est pas déjà fait ailleurs

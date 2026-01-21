@@ -13626,6 +13626,18 @@ footer.footer,
   font-weight: bold;
 }
 
+.field--name-field-adresse .field--item {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.field--name-field-adresse i {
+  margin-right: 0.5rem;
+}
+
 h2.brand a, .brand.h2 a {
   text-decoration: none;
   color: #360675;
@@ -13768,6 +13780,34 @@ div.side-collapse-wrapper div.social-links ul.linkicon li:last-child a {
 
 .webform-submission-form {
   max-width: 800px;
+}
+
+.form-actions.webform-actions input[type=submit],
+a.btn.btn-primary {
+  background: linear-gradient(120deg, #360675 0%, #360675 50%, #5dbcb4 50%, #5dbcb4 100%);
+  background-size: 220% 100%; /* important pour l’animation */
+  background-position: 0% 50%; /* position de départ = color1 dominant */
+  color: #fff;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 10rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.3px;
+  position: relative;
+  z-index: 2;
+  -webkit-transition: background-position 0.4s ease, -webkit-transform 0.3s ease;
+  transition: background-position 0.4s ease, -webkit-transform 0.3s ease;
+  transition: background-position 0.4s ease, transform 0.3s ease;
+  transition: background-position 0.4s ease, transform 0.3s ease, -webkit-transform 0.3s ease;
+}
+
+.form-actions.webform-actions:hover input[type=submit],
+a.btn.btn-primary:hover {
+  background-position: 100% 50%; /* le color 2 “balaye” le bouton */
+  -webkit-transform: translateY(-3px);
+          transform: translateY(-3px);
 }
 
 div#sliding-popup,

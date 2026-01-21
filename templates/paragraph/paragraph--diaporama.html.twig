@@ -1,0 +1,31 @@
+{# themes/custom/linobase/templates/paragraph/paragraph--diaporama.html.twig #}
+{#
+  Attendus:
+  - field_slides : Paragraphs (type slide)
+  - Chaque slide rend un markup .swiper-slide (via paragraph--slide.html.twig)
+#}
+
+{{ attach_library('linobase/swiper') }}
+
+{% set diaporama_id = 'swiper-' ~ paragraph.id() %}
+
+<div{{ attributes.addClass('lb-diaporama') }}>
+  <div class="lb-diaporama__swiper swiper"
+       id="{{ diaporama_id }}"
+       data-lb-swiper>
+    <div class="swiper-wrapper">
+      {{ content.field_slides }}
+    </div>
+
+    {# Navigation / pagination (tu peux laisser toujours présent, ou conditionner plus tard) #}
+    <div class="lb-diaporama__pagination swiper-pagination" aria-hidden="true"></div>
+
+    <a class="lb-diaporama__prev swiper-button-prev"
+            type="button"
+            aria-label="Slide précédente"></a>
+
+    <a class="lb-diaporama__next swiper-button-next"
+            type="button"
+            aria-label="Slide suivante"></a>
+  </div>
+</div>

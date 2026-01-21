@@ -33,6 +33,7 @@ swiper:
       css/swiper.css: {}
   js:
     https://unpkg.com/swiper@12/swiper-bundle.min.js: { type: external, minified: true }
+    js/linobase.swiper.js: {}
   dependencies:
     - core/drupal
     - core/once
