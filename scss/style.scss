@@ -1,7 +1,7 @@
 @import "_custom.scss";
-
-//@import 'swiper.scss';
-@import "_editor.scss";
+@import "_buttons.scss";
+@import "_typography.scss";
+@import "spacing";
 
 :root {
   --bs-heading-color: #{$primary};
@@ -74,6 +74,24 @@ body {
 }
 h1 {
   text-align: center;
+  font-family: $font-headings;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 600;
+  color: $primary;
+  line-height: 1.2;
+  position: relative;
+
+  padding-bottom: 0.5rem;
+
+  &::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: $secondary;
+    border-radius: 999px;
+    margin: 0.5rem auto 0;
+  }
 }
 h1,
 h2,
@@ -83,7 +101,17 @@ h3 {
     color: $primary;
   }
 }
+h2 {
+  @include h2-style;
+}
 
+h3 {
+  @include h3-style;
+}
+
+h4 {
+  @include h4-style;
+}
 h2.title {
   margin-top: 50px;
   margin-bottom: 40px;
@@ -141,6 +169,8 @@ div.region-navigation {
     border-top-right-radius: 0px;
   }
 }
+
+
 .badge-infos-contact {
   color: $primary;
   background-color: #e3e9ec;
@@ -175,8 +205,8 @@ div.region-navigation {
 }
 footer.footer,
 .pre-footer {
-  margin-top: 0px;
-  padding: 20px 0px;
+  margin-top: 10px;
+  padding: 0px;
   border: none;
 }
 .footer-wrapper {
@@ -243,26 +273,37 @@ article.node-teaser {
 div.social-links {
   ul.linkicon {
     display: flex;
-    flex-direction: row;
+    flex-wrap: wrap;
     justify-content: center;
+    gap: 0.75rem;
     list-style: none;
-
-    margin: 0px;
-    padding: 0px;
+    margin: 0;
+    padding: 0;
     li {
-      box-shadow: 0px 0px 5px #666;
       margin: 10px;
       padding: 0;
+
       a {
-        color: white;
+        border-radius: 999px;
+        color: $primary;
         padding: 10px;
         transition: background-color 0.4s;
-        background-color: $primary;
+        background-color: white;
+        border: 1px solid rgba($primary, 0.12);
         width: 100%;
         display: block;
         text-align: center;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          border-color 0.2s ease,
+          color 0.2s ease,
+          background-color 0.2s ease;
         &:hover {
-          background-color: darken($primary, 10);
+          transform: translateY(-2px);
+          color: $secondary;
+
+          box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
         }
       }
     }
@@ -277,26 +318,35 @@ div.side-collapse-wrapper {
   z-index: 1100;
   .collapse-btn-horizontal {
     border-bottom-left-radius: 0px;
+    border-bottom-right-radius: 8px;
     border-top-left-radius: 0px;
+    border-top-right-radius: 8px;
+    border: none;
+    background-color: $primary;
+    color: white;
   }
   div.social-links {
     ul.linkicon {
+      gap: 0rem;
       border-bottom-right-radius: 5px;
       border-top-right-radius: 5px;
-      box-shadow: 0px 0px 5px #666;
+
       flex-direction: column;
       width: 70px;
       li {
         margin: 0;
         box-shadow: none;
+        a {
+          border-radius: 0px;
+        }
         &:first-child {
           a {
-            border-top-right-radius: 5px;
+            border-top-right-radius: 10px;
           }
         }
         &:last-child {
           a {
-            border-bottom-right-radius: 5px;
+            border-bottom-right-radius: 10px;
           }
         }
       }
@@ -327,37 +377,45 @@ div.side-collapse-wrapper {
   max-width: 800px;
 }
 
+//*** BTN PRIMARY ***//
+.btn,
+a.btn {
+  @include btn-base;
+}
+
 .form-actions.webform-actions input[type="submit"],
-a.btn.btn-primary {
-  background: linear-gradient(
-    120deg,
-    $primary 0%,
-    $primary 50%,
-    $secondary 50%,
-    $secondary 100%
-  );
-  background-size: 220% 100%; /* important pour l’animation */
-  background-position: 0% 50%; /* position de départ = color1 dominant */
+.btn-primary,
+a.btn-primary {
+  @include btn-primary;
 
-  color: #fff;
-  padding: 14px 28px;
-  border: none;
-  border-radius: 10rem;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 16px;
-  letter-spacing: 0.3px;
-  position: relative;
-  z-index: 2;
-  transition: background-position 0.4s ease, transform 0.3s ease;
+  i {
+    margin-left: 4px;
+    transition: all 0.65s;
+  }
+
+  &:hover {
+    i {
+      transform: rotateY(360deg);
+    }
+  }
 }
 
-.form-actions.webform-actions:hover input[type="submit"],
-a.btn.btn-primary:hover {
-  background-position: 100% 50%; /* le color 2 “balaye” le bouton */
-  transform: translateY(-3px);
-
+.btn-secondary,
+a.btn-secondary {
+  @include btn-secondary;
 }
+
+.btn-outline-primary,
+a.btn-outline-primary {
+  @include btn-outline-primary;
+}
+
+.btn-lg,
+a.btn-lg {
+  padding: 18px 36px;
+  font-size: 18px;
+}
+/**** FIN BTN **/
 
 div#sliding-popup,
 div#sliding-popup .eu-cookie-withdraw-banner,
@@ -404,7 +462,12 @@ div#sliding-popup .eu-cookie-withdraw-banner,
   columns: 4;
   .grid-item {
     break-inside: avoid;
-    
+  }
+
+}
+@media (max-width: 1024px) {
+  .masonry-grid {
+    columns: 3;
   }
 }
 @media (max-width: 768px) {
@@ -477,61 +540,109 @@ article.node--type-article {
     }
   }
 }
+.card-metier {
+  height: 100%;
+  border: 1px solid rgba($primary, 0.1);
+  border-radius: 12px;
+  background: #fff;
 
-//**** METIERS **/
-article.node--type-nos-metiers {
-  &.node--view-mode-teaser {
+  transition: all 0.25s ease;
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
     height: 100%;
-    color: white;
-    background: $primary;
-    border: 3px solid white;
-    border-radius: 5px;
-    transition: all ease 0.2s;
-
+    padding: 30px 20px;
     text-align: center;
-    @media (min-width: 1260px) {
-      margin: 0px 50px;
-    }
-    padding: 50px 20px 50px 20px;
-    a:not(.btn) {
-      color: white;
-    }
-    .field--name-field-icone {
-      padding: 30px;
-      margin: auto;
-      max-width: 300px;
-      transition: all ease 0.2s;
+  }
 
-      svg {
-        fill: $secondary;
-        max-width: 100%;
-        transition: all ease 0.2s;
-      }
-    }
-    &:hover {
-      box-shadow: 0px 0px 10px rgba(55, 55, 55, 0.7);
-      .field--name-field-icone {
-        border-color: white;
-        padding: 20px;
-        svg {
-          fill: white;
-        }
-      }
+  &__icon {
+    margin-bottom: 20px;
+
+    svg {
+      width: 100px;
+      height: 100px;
+      fill: $secondary;
+      transition: all 0.25s ease;
     }
   }
 
-  .field--name-field-icone {
-    border-radius: 50px;
-    width: auto;
-    background-color: $primary;
-    svg {
-      padding: 30px;
-      fill: $secondary;
-      max-width: 100%;
+  &__title {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+
+    a {
+      color: $primary;
+      text-decoration: none;
+    }
+  }
+
+  &__content {
+    flex-grow: 1;
+  }
+
+  &__text {
+    font-size: 0.95rem;
+    opacity: 0.8;
+  }
+
+  &__cta {
+    margin-top: auto;
+    padding-top: 20px;
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+
+    .card-metier__icon svg {
+      fill: $primary;
     }
   }
 }
 
+.field--name-field-telephone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+
+  background: var(--bs-success);
+  color: #212529;
+
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+
+  .phone-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    font-weight: inherit;
+    line-height: inherit;
+  }
+}
+
+@media (max-width: 420px) {
+  .field--name-field-telephone,
+  .region-header-right .btn {
+    font-size: 0.85rem;
+  }
+
+  .field--name-field-telephone .phone-icon {
+    display: none;
+  }
+}
 /* SECTION */
 .paragraph--type--section {
   height: 100%;
@@ -560,10 +671,11 @@ article.node--type-nos-metiers {
 a.effect-hover,
 a.effect-hover > span {
   position: relative;
-
   text-decoration: none;
   line-height: 24px;
-  transition: background-color 0.4s ease, color 0.4s ease;
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
   &:before,
   &:after {
     content: "";
@@ -626,70 +738,606 @@ $hover: $primary;
     transform: translate(0, 0);
   }
 }
-
 /*** GOOGLE REVIEWS ***/
+
 .block-googlereviews {
-  .reviews-container {
-    display: flex;
-    flex-wrap: wrap;
-  }
-  .review-container {
-    flex-direction: column;
-    width: 19%;
-    padding: 0 8px;
-    padding-top: 6px;
-    padding-bottom: 0px;
-    transition: padding 0.3s ease-in-out;
-    &:hover {
-      padding-top: 0px;
-      padding-bottom: 6px;
-    }
-    @media (max-width: 1260px) {
-      width: 19%;
-    }
-    @media (max-width: 960px) {
-      width: 33%;
-    }
-    @media (max-width: 760px) {
-      width: 100%;
-    }
-    a {
-      color: white;
-    }
-    .review-inner {
-      height: 100%;
-      border-radius: 5px;
-      border-radius: 5px;
-      background: rgba(white, 0.2);
-      padding: 10px 20px;
-    }
-    .review-author-image {
-      width: 50px;
-      img {
-        width: 100%;
-      }
-    }
-    .review-rating {
-      flex-direction: column;
-    }
-    .review-text {
-      max-height: 100px;
-      overflow-y: auto;
-      scrollbar-color: $primary rgba($primary, 0.2);
-      scrollbar-width: thin;
-    }
-    svg.stars-background {
-      visibility: hidden;
-    }
-    .review-date {
-      margin: 0px;
-    }
+  color: white;
+
+  a {
+    color: white;
+    text-decoration: none;
   }
 }
+
+/* ==============================
+   NOTE GLOBALE
+   ============================== */
+
 .googlereviews-ratings-container {
   display: flex;
   flex-direction: column;
-  a {
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+
+  .googlereviews-ratings-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .rating-source-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .google-logo-svg {
+    width: 24px;
+    height: 24px;
+    fill: white;
+  }
+
+  .rating-source-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    opacity: 0.9;
+  }
+
+  .rating-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .rating-value {
+    font-size: clamp(2.4rem, 4vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1;
     color: white;
   }
+
+  .stars-wrapper {
+    position: relative;
+    width: 138px;
+    height: 26px;
+
+    svg {
+      display: block;
+    }
+
+    .stars-background,
+    .stars-foreground {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+  }
+
+  .rating-summary {
+    font-size: 0.95rem;
+    opacity: 0.85;
+  }
+
+  .total-reviews {
+    margin-top: 0.25rem;
+  }
+
+  .reviews-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 2px;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    transition:
+      border-color 0.2s ease,
+      opacity 0.2s ease;
+
+    &:hover,
+    &:focus {
+      opacity: 1;
+      border-color: rgba(255, 255, 255, 0.8);
+    }
+  }
+}
+
+/* ==============================
+   LISTE DES AVIS
+   ============================== */
+
+.block-googlereviews {
+  color: white;
+
+  a {
+    color: white;
+    text-decoration: none;
+  }
+
+  .reviews-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: stretch;
+
+    @media (max-width: 960px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .review-container {
+    height: 100%;
+  }
+
+  .review-inner {
+    
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+    }
+  }
+
+  .review-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .review-author-image {
+    flex: 0 0 42px;
+    width: 42px;
+
+    img {
+      display: block;
+      width: 42px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 999px;
+    }
+  }
+
+  .review-meta {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .review-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .review-author-name {
+    min-width: 0;
+    font-weight: 600;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    a {
+      color: white;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+
+      &:hover,
+      &:focus {
+        opacity: 0.85;
+      }
+    }
+  }
+
+  .review-rating {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+
+    .stars-wrapper {
+      position: relative;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 0;
+      width: 80px;
+      height: 16px;
+      flex: 0 0 80px;
+
+      svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        line-height: 0;
+      }
+
+      .stars-background,
+      .stars-foreground {
+        position: absolute;
+        inset: 0;
+      }
+    }
+  }
+
+  .review-date {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    line-height: 1.2;
+    text-align: right;
+  }
+
+  .review-text {
+    margin-top: 0.5rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    opacity: 0.9;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* ==============================
+   NOTE GLOBALE
+   ============================== */
+
+.googlereviews-ratings-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+
+  a {
+    color: white;
+    text-decoration: none;
+  }
+
+  .googlereviews-ratings-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .rating-source-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .google-logo-svg {
+    width: 24px;
+    height: 24px;
+    fill: white;
+  }
+
+  .rating-source-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    opacity: 0.9;
+  }
+
+  .rating-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .rating-value {
+    font-size: clamp(2.4rem, 4vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1;
+    color: white;
+  }
+
+  .stars-wrapper {
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 0;
+    width: 138px;
+    height: 26px;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      line-height: 0;
+    }
+
+    .stars-background,
+    .stars-foreground {
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  .rating-summary {
+    font-size: 0.95rem;
+    opacity: 0.85;
+  }
+
+  .total-reviews {
+    margin-top: 0.25rem;
+  }
+
+  .reviews-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 2px;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    transition:
+      border-color 0.2s ease,
+      opacity 0.2s ease;
+
+    &:hover,
+    &:focus {
+      opacity: 0.85;
+      border-color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+    }
+  }
+}
+
+/* =========================================================
+   COORDONNÉES – Mise en page interne
+   ========================================================= */
+
+.pre-footer {
+  // Cible le node “information du site” dans le panel
+  .node--type-information-du-site {
+    .row {
+      gap: 1.25rem 0; // respiration
+    }
+
+    img {
+      max-width: 220px;
+      height: auto;
+      margin-bottom: 1rem;
+    }
+
+    .field--name-field-adresse {
+      margin-top: 1rem;
+      font-size: 1.05rem;
+      color: $primary;
+
+      i {
+        margin-right: 0.5rem;
+      }
+    }
+
+    // Horaires : alignement et cohérence des badges
+    .paragraph--type--horaires {
+      margin-top: 1rem;
+
+      .badge {
+        border-radius: 999px;
+        padding: 0.45rem 0.8rem;
+        font-weight: 700;
+      }
+
+      .ms-4 {
+        margin-left: 1rem !important;
+        font-weight: 700;
+        color: $primary;
+      }
+    }
+  }
+
+  // Bouton téléphone (hérite déjà des styles btn)
+  .field--name-field-telephone .btn {
+    border-radius: 999px;
+    padding: 0.7rem 1rem;
+    box-shadow: 0 12px 28px rgba($success, 0.22);
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba($success, 0.28);
+    }
+  }
+}
+
+/* =========================================================
+   LEAFLET – Intégration visuelle
+   ========================================================= */
+
+.pre-footer {
+  .leaflet-container {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(13, 63, 130, 0.1);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.1);
+    // Responsive : laisse 400px desktop mais s’adapte mieux
+    min-height: 320px;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 991.98px) {
+  .pre-footer {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+
+    &__panel {
+      padding: 1.25rem;
+      height: auto;
+    }
+  }
+}
+/* =========================================================
+   COORDONNÉES – Optimisation mobile
+   ========================================================= */
+
+@media (max-width: 767.98px) {
+  .pre-footer {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+
+    #block-linobase-coordonnees {
+      .title {
+
+      }
+    }
+
+    .node--type-information-du-site {
+      .row {
+        gap: 1.25rem 0;
+      }
+
+      .col-md-6:first-child {
+        margin-bottom: 0.5rem;
+      }
+
+      .d-flex.flex-column {
+        justify-content: flex-start !important;
+        align-items: flex-start !important;
+      }
+
+      img {
+        max-width: 150px;
+        margin-bottom: 0.85rem;
+      }
+
+      .field--name-field-telephone {
+        margin-bottom: 0.85rem;
+
+        .btn {
+          padding: 0.6rem 0.95rem;
+          font-size: 1.05rem;
+          box-shadow: 0 10px 22px rgba($success, 0.18);
+        }
+      }
+
+      .field--name-field-adresse {
+        margin-top: 0.75rem;
+        margin-bottom: 0.85rem;
+        font-size: 1rem;
+        line-height: 1.45;
+
+        .field--item {
+          display: flex;
+          align-items: flex-start;
+          gap: 0.55rem;
+        }
+
+        i {
+          margin-right: 0;
+          margin-top: 0.2rem;
+          flex: 0 0 auto;
+        }
+      }
+
+      .field--name-field-horaires {
+        margin-bottom: 0.5rem;
+
+        .field__items {
+          display: flex;
+          flex-direction: column;
+          gap: 0.75rem;
+        }
+      }
+
+      .paragraph--type--horaires {
+        margin-top: 0;
+
+        .d-flex {
+          align-items: center;
+          gap: 0.75rem;
+          margin-bottom: 0 !important;
+        }
+
+        .badge {
+          min-width: 92px;
+          text-align: center;
+          padding: 0.4rem 0.75rem;
+          font-size: 0.95rem;
+        }
+
+        .ms-4 {
+          margin-left: 0 !important;
+          font-size: 1rem;
+          line-height: 1.2;
+        }
+      }
+
+      .field--name-field-geofield {
+        margin-top: 0.75rem;
+      }
+    }
+
+    .leaflet-container {
+      min-height: 260px;
+      height: 260px !important;
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+    }
+  }
+}
+
+
+
+/** BREADCRUMB ***/
+.breadcrumb {
+  margin-bottom: 2rem;
+  padding: 0;
+  background: transparent;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+.breadcrumb-item {
+  color: rgba($primary, 0.65);
+
+  a {
+    color: rgba($primary, 0.85);
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover,
+    &:focus {
+      color: $primary;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+  }
+
+  &.active {
+    color: rgba($primary, 0.7);
+  }
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+  color: rgba($primary, 0.35);
 }

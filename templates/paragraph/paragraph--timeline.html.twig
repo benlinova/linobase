@@ -1,0 +1,35 @@
+{#
+/**
+ * @file
+ * Theme override for the Timeline paragraph.
+ */
+#}
+{{ attach_library('linobase/component.timeline') }}
+
+{% set has_title = content.field_title is defined and content.field_title|render|striptags|trim != '' %}
+{% set has_intro = content.field_intro is defined and content.field_intro|render|striptags|trim != '' %}
+{% set has_items = content.field_timeline_items is defined and content.field_timeline_items|render|striptags|trim != '' %}
+
+<div{{ attributes.addClass('paragraph', 'paragraph--timeline') }}>
+  <div class="container">
+    {% if has_title or has_intro %}
+      <div class="paragraph--timeline__header text-center mb-5">
+        {% if has_title %}
+          <h2 class="paragraph--timeline__title">{{ content.field_title }}</h2>
+        {% endif %}
+
+        {% if has_intro %}
+          <div class="paragraph--timeline__intro">
+            {{ content.field_intro }}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if has_items %}
+      <div class="paragraph--timeline__items">
+        {{ content.field_timeline_items }}
+      </div>
+    {% endif %}
+  </div>
+</div>

@@ -90,8 +90,8 @@
 
         {{ content.body }}
       </div>
-      <div class="col-12 offset-md-1 col-sm-4 col-md-4">{{ content.field_icone }}</div>
+
     </div>
-      {{ content|without('field_icone','body') }}
+      {{ content|without('field_icone') }}
   </div>
 </article>

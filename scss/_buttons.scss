@@ -1,0 +1,85 @@
+@import "_variables.scss";
+
+
+$lb-btn-padding-y: 14px;
+$lb-btn-padding-x: 28px;
+$lb-btn-radius: 10rem;
+$lb-btn-font-weight: 600;
+$lb-btn-line-height: 1.2;
+
+@mixin btn-size {
+  padding: $lb-btn-padding-y $lb-btn-padding-x;
+  font-size: 16px;
+  letter-spacing: 0.3px;
+}
+@mixin btn-base {
+  @include btn-size;
+  display: inline-block;
+  border-radius: $lb-btn-radius;
+  font-weight: $lb-btn-font-weight;
+  line-height: $lb-btn-line-height;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition:
+    background-position 0.35s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.2s ease;
+}
+
+@mixin btn-primary {
+  
+
+  background: linear-gradient(
+    120deg,
+    $primary 0%,
+    $primary 50%,
+    $secondary 50%,
+    $secondary 100%
+  );
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+
+  color: #fff;
+  border: none;
+
+  cursor: pointer;
+  font-size: 16px;
+  letter-spacing: 0.3px;
+
+  position: relative;
+  z-index: 2;
+
+  transition: background-position 0.4s ease, transform 0.3s ease;
+
+  &:hover {
+    background-position: 100% 50%;
+    transform: translateY(-3px);
+    color: #fff;
+  }
+}
+@mixin btn-secondary {
+  
+  background: $secondary;
+  color: #fff;
+  border-color: $secondary;
+
+  &:hover {
+    background: darken($secondary, 8%);
+    border-color: darken($secondary, 8%);
+    color: #fff;
+  }
+}
+
+@mixin btn-outline-primary {
+  
+
+  background: transparent;
+  color: $primary;
+  border-color: $primary;
+
+  &:hover {
+    background: $primary;
+    color: #fff;
+  }
+}

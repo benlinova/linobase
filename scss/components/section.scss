@@ -1,0 +1,78 @@
+/* ==================================================
+   SECTION – Linobase
+   ================================================== */
+
+@import "../variables";
+
+.c-section {
+  position: relative;
+  padding-block: clamp(4rem, 8vw, 8rem);
+
+  &__inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Background (issu de Background Formatter) */
+  &__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    /* indispensable : sinon hauteur 0 */
+    min-height: 100%;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* Overlay pour lisibilité quand il y a une image */
+  &--bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba($primary, 0.35);
+  }
+
+  &__content {
+    /* lisibilité */
+    color: #fff;
+
+    /* effet "cartouche" léger pour confort de lecture */
+    background-color: rgba($primary, 0.25);
+    padding: calc(#{$spacing-unit} * 1.5);
+    border-radius: 0.75rem;
+  }
+
+  /* Quand pas de background : rendu normal */
+  &--plain {
+    .c-section__content {
+      color: $primary;
+      background-color: transparent;
+      padding: 0;
+    }
+  }
+
+}
+.c-section--bg {
+  .c-section__content {
+    color: #fff;
+  }
+
+  .c-section__content h1,
+  .c-section__content h2,
+  .c-section__content h3,
+  .c-section__content h4,
+  .c-section__content h5,
+  .c-section__content h6 {
+    color: #fff;
+  }
+
+  .c-section__content a {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+}

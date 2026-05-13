@@ -6,7 +6,7 @@ name: 'Linobase'
 description: 'Utilise le boostrap CDNjs et css'
 package: 'Bootstrap'
 ckeditor5-stylesheets:
-  - css/style.css
+  - css/ckeditor.css
 regions:
   side_collapse: 'Barre latérale flottante'
   header: Header
@@ -23,8 +23,5 @@ regions:
   sidebar_second: 'Sidebar second'
   pre_footer: PreFooter
   footer: Footer
-
 libraries:
-  - 'linobase/global-styling'
   - 'linobase/global-scripting'
-  - 'linobase/global-linova'  

@@ -1,0 +1,27 @@
+{#
+/**
+ * Include: CTA group (primary + secondary)
+ *
+ * Variables attendues :
+ * - primary: rendu du champ lien (render array / markup) ou vide
+ * - secondary: rendu du champ lien (render array / markup) ou vide
+ */
+#}
+
+{{ attach_library('linobase/component.cta') }}
+
+{% if primary is not empty or secondary is not empty %}
+  <div class="c-cta-group">
+    {% if primary is not empty %}
+      <div class="c-cta-group__item c-cta-group__item--primary">
+        {{ primary }}
+      </div>
+    {% endif %}
+
+    {% if secondary is not empty %}
+      <div class="c-cta-group__item c-cta-group__item--secondary">
+        {{ secondary }}
+      </div>
+    {% endif %}
+  </div>
+{% endif %}

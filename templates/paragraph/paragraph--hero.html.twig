@@ -1,0 +1,60 @@
+{#
+/**
+ * @file
+ * Theme override for the "Hero" paragraph.
+ *
+ * Expected fields:
+ * - field_title
+ * - field_texte (required by your spec)
+ * - field_points (multi-value)
+ * - field_cta_primary
+ * - field_cta_secondary
+ * - field_media (image media)
+ * - field_variant (list: default|alt|centered|compact) - hidden in display, used for classes
+ */
+#}
+
+{{ attach_library('linobase/component.hero') }}
+
+{% set variant = paragraph.field_hero_variant.value ? paragraph.field_hero_variant.value : 'default' %}
+
+{% set classes = ['c-hero', 'c-hero--' ~ variant] %}
+
+{% set has_title = not paragraph.get('field_title').isEmpty() %}
+{% set has_text = not paragraph.get('field_texte').isEmpty() %}
+{% set has_media = not paragraph.get('field_media').isEmpty() %}
+{% set has_cta = not paragraph.get('field_cta_primary').isEmpty() %}
+{% set has_points = not paragraph.get('field_points').isEmpty() %}
+
+<section {{ attributes.addClass(classes) }}>
+  <div class="c-hero__inner container">
+    <div class="c-hero__content">
+      {% if has_title %}
+        <div class="c-hero__title">{{ content.field_title }}</div>
+      {% endif %}
+
+      {% if has_text %}
+        <div class="c-hero__text">{{ content.field_texte }}</div>
+      {% endif %}
+
+      {% if paragraph.field_points is not empty and (paragraph.field_points|length) > 0 %}
+        <ul class="c-hero__points">
+          {% for item in paragraph.field_points %}
+            {% if item.value is not empty %}
+              <li class="c-hero__point">{{ item.value }}</li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      {% set cta_primary = content.field_cta_primary is not empty ? content.field_cta_primary|add_class('c-btn c-btn--primary') : null %}
+      {% set cta_secondary = content.field_cta_secondary is not empty ? content.field_cta_secondary|add_class('c-btn c-btn--secondary') : null %}
+
+      {{ include('@linobase/includes/cta-group.html.twig', { primary: cta_primary, secondary: cta_secondary }) }}
+    </div>
+
+    {% if has_media %}
+      <div class="c-hero__media">{{ content.field_media }}</div>
+    {% endif %}
+  </div>
+</section>

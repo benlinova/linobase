@@ -8,8 +8,14 @@
 {{ attach_library('linobase/swiper') }}
 
 {% set diaporama_id = 'swiper-' ~ paragraph.id() %}
+{% set has_title = content.field_title is defined and content.field_title|render|striptags|trim != '' %}
 
 <div{{ attributes.addClass('lb-diaporama') }}>
+  {% if has_title %}
+    <h2 class="lb-diaporama__title">
+      {{ content.field_title }}
+    </h2>
+  {% endif %}
   <div class="lb-diaporama__swiper swiper"
        id="{{ diaporama_id }}"
        data-lb-swiper>

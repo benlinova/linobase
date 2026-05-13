@@ -1,0 +1,43 @@
+{#
+/**
+ * @file
+ * Theme override for the Timeline item paragraph.
+ */
+#}
+
+{% set has_date = content.field_date_label is defined and content.field_date_label|render|striptags|trim != '' %}
+{% set has_title = content.field_title is defined and content.field_title|render|striptags|trim != '' %}
+{% set has_texte = content.field_texte is defined and content.field_texte|render|striptags|trim != '' %}
+{% set has_icon = content.field_icon is defined and content.field_icon|render|striptags|trim != '' %}
+
+<div{{ attributes.addClass('timeline-item') }}>
+  <div class="timeline-item__marker">
+    {% if has_icon %}
+      <div class="timeline-item__icon">
+        {{ content.field_icon }}
+      </div>
+    {% else %}
+      <span class="timeline-item__dot"></span>
+    {% endif %}
+  </div>
+
+  <div class="timeline-item__content">
+    {% if has_date %}
+      <div class="timeline-item__date">
+        {{ content.field_date_label }}
+      </div>
+    {% endif %}
+
+    {% if has_title %}
+      <h3 class="timeline-item__title">
+        {{ content.field_title }}
+      </h3>
+    {% endif %}
+
+    {% if has_texte %}
+      <div class="timeline-item__text">
+        {{ content.field_texte }}
+      </div>
+    {% endif %}
+  </div>
+</div>

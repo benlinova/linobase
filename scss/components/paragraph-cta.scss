@@ -1,0 +1,132 @@
+/* ==================================================
+   Paragraph CTA – Linobase
+   Dépend de linobase.cta (boutons)
+   ================================================== */
+
+@import "../variables";
+
+/* --------------------------------------------------
+   Base CTA
+-------------------------------------------------- */
+.cta {
+  
+  
+
+  .cta__inner {
+    padding: calc(#{$spacing-unit} * 2) 0;
+    display: grid;
+    gap: calc(#{$spacing-unit} * 1.5);
+  }
+
+  .cta__title {
+    margin: 0;
+  }
+
+  .cta__text {
+    margin-top: calc(#{$spacing-unit} * 0.75);
+    max-width: 75ch;
+  }
+
+  .cta__actions {
+    margin-top: calc(#{$spacing-unit} * 1.25);
+  }
+}
+
+/* --------------------------------------------------
+   DEFAULT – CTA standard centré
+-------------------------------------------------- */
+.cta--default {
+  text-align: center;
+
+  .cta__inner {
+    justify-items: center;
+  }
+
+  .cta__text {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* --------------------------------------------------
+   PRIMARY – CTA fort mais maîtrisé
+-------------------------------------------------- */
+.cta--primary {
+  /* moins imposant */
+  padding: calc(#{$spacing-unit} * 2.25) 0;
+
+  /* fond primaire adouci (évite le “pavé”) */
+  background-color: rgba($primary, 0.12);
+  color: inherit;
+
+  .cta__inner {
+    justify-items: center;
+  }
+
+  .cta__text {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Bouton principal: inversé pour contraste */
+  .c-btn--primary {
+    background-color: #fff;
+    color: $primary;
+    border-color: transparent;
+    box-shadow: 0 6px 16px rgba($primary, 0.18);
+
+    &:hover {
+      background-color: #fff;
+      color: $primary;
+      box-shadow: 0 8px 20px rgba($primary, 0.24);
+    }
+  }
+
+  /* Bouton secondaire: outline cohérent */
+  .c-btn--secondary {
+    background-color: transparent;
+    color: $primary;
+    border-color: rgba($primary, 0.35);
+
+    &:hover {
+      background-color: rgba($primary, 0.08);
+      box-shadow: none;
+    }
+  }
+}
+
+/* --------------------------------------------------
+   ALT – CTA discret / compact / aligné gauche
+-------------------------------------------------- */
+.cta--alt {
+  padding: calc(#{$spacing-unit} * 1.75) 0;
+  text-align: left;
+
+  .cta__inner {
+    justify-items: start;
+  }
+
+  .cta__text {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  /* CTA plus compact */
+  .c-btn {
+    padding: calc(#{$spacing-unit} * 0.7) calc(#{$spacing-unit} * 1.4);
+  }
+}
+
+/* --------------------------------------------------
+   Responsive
+-------------------------------------------------- */
+@media (max-width: 575px) {
+  .cta {
+    padding: calc(#{$spacing-unit} * 2) 0;
+    margin-top: calc(#{$spacing-unit} * 1.5);
+  }
+
+  .cta--primary {
+    padding: calc(#{$spacing-unit} * 2) 0;
+  }
+}

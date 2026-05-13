@@ -1,0 +1,9 @@
+.c-columns {
+  &__col {
+    height: 100%;
+  }
+
+  .paragraph:last-child {
+    margin-bottom: 0;
+  }
+}

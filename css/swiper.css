@@ -19,7 +19,6 @@
 .lb-diaporama {
   position: relative;
   /* Le conteneur swiper */
-  /* Accessibilité : focus visible */
 }
 .lb-diaporama .lb-diaporama__swiper {
   position: relative;
@@ -35,6 +34,9 @@
   -webkit-box-align: stretch;
       -ms-flex-align: stretch;
           align-items: stretch;
+}
+.lb-diaporama {
+  /* Accessibilité : focus visible */
 }
 .lb-diaporama .swiper-button-prev:focus-visible,
 .lb-diaporama .swiper-button-next:focus-visible {
@@ -98,7 +100,7 @@
 }
 .lb-slide__caption p {
   margin: 0;
-  max-width: 62ch;
+  max-width: none;
   font-size: 1rem;
   line-height: 1.55;
 }
@@ -117,7 +119,7 @@
   font-size: 1.25rem;
   font-weight: 650;
   line-height: 1.25;
-  max-width: 62ch;
+  max-width: none;
   color: #fff;
 }
 
@@ -132,8 +134,7 @@
   /* fond léger pour visibilité sur photos claires */
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.28);
-  -webkit-backdrop-filter: blur(6px);
-          backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   -webkit-transition: background 180ms cubic-bezier(0.22, 1, 0.36, 1), -webkit-transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
   transition: background 180ms cubic-bezier(0.22, 1, 0.36, 1), -webkit-transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -290,7 +291,7 @@
   transition: none;
 }
 .lb-diaporama--text-below .lb-slide__caption p {
-  max-width: 62ch;
+  max-width: none;
 }
 
 /* ------------------------------------------
@@ -381,8 +382,7 @@
   /* bouton lisible */
   background: rgba(255, 255, 255, 0.18);
   border: 1px solid rgba(255, 255, 255, 0.35);
-  -webkit-backdrop-filter: blur(6px);
-          backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   text-decoration: none;
   font-weight: 650;
   -webkit-transition: background 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), -webkit-transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -433,4 +433,13 @@
     width: fit-content;
     max-width: 100%;
   }
-}/*# sourceMappingURL=swiper.css.map */
+}
+.lb-slide__caption--left {
+  text-align: left;
+}
+.lb-slide__caption--center {
+  text-align: center;
+}
+.lb-slide__caption--right {
+  text-align: right;
+}

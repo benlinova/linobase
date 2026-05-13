@@ -43,7 +43,7 @@
  */
 #}
 {%
-set nav_classes = 'navbar navbar-expand-lg' ~
+set nav_classes = 'navbar navbar-expand-lg c-main-nav' ~
   (b5_navbar_schema != 'none' ? " navbar-#{b5_navbar_schema}" : ' ') ~
   (b5_navbar_schema != 'none' ? (b5_navbar_schema == 'dark' ? ' text-light' : ' text-dark' ) : ' ') ~
   (b5_navbar_bg_schema != 'none' ? " bg-#{b5_navbar_bg_schema}" : ' ')
@@ -56,12 +56,11 @@ set footer_classes = ' ' ~
   (b5_footer_bg_schema != 'none' ? " bg-#{b5_footer_bg_schema}" : ' ')
 %}
 {% if page.side_collapse  %}
-    
     <div class="side-collapse-wrapper ">
-        <button class="btn btn-primary collapse-btn-horizontal shadow-lg" data-bs-toggle="collapse" data-bs-target="#sideCollapse" role="button" aria-expanded="false" aria-controls="sideCollapse">
+        <button class="collapse-btn-horizontal shadow-lg" data-bs-toggle="collapse" data-bs-target="#sideCollapse" role="button" aria-expanded="false" aria-controls="sideCollapse">
             <i class="fa-solid fa-caret-left"></i>
         </button>
-        <div class="collapse collapse-horizontal hide side-collapse shadow-lg" id="sideCollapse">
+        <div class="collapse collapse-horizontal hide side-collapse " id="sideCollapse">
             {{ page.side_collapse }}
         </div>
     </div>
@@ -69,13 +68,11 @@ set footer_classes = ' ' ~
 <header>
     <div class="container">
         {% if page.header_right  %}
-            <div class="row mb-2 mt-3">
-                <div class="col-md-8">
-        
+            <div class="row mb-1 mt-2">
+                <div class="col-md-8 col-6">
                     {{ page.header }}
-                
                 </div> <!-- .col-md-8 -->
-                <div class="col-md-4">
+                <div class="col-md-4 col-6 d-flex justify-content-end">
                     {{ page.header_right }}
                 </div>
             </div> <!-- .row -->
@@ -83,8 +80,7 @@ set footer_classes = ' ' ~
             <div class="mb-2 mt-3">
                 {{ page.header }}
             </div>  <!-- .mb-3 mt-3 -->
-        {% endif %} 
-
+        {% endif %}
     </div>
 </header>
     {% if page.nav_branding or page.nav_main  %}
@@ -182,12 +178,7 @@ set footer_classes = ' ' ~
 </main>
 {% if page.pre_footer %}
     {% block pre_footer %}
-        <div class="pre-footer">
-            <div class="{{ container }}">
-                {{ page.pre_footer }}
-                
-            </div>
-        </div>
+        {{ page.pre_footer }}
     {% endblock %}
 {% endif %}
 {% if page.footer %}

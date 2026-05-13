@@ -1,0 +1,24 @@
+{# themes/contrib/linobase/templates/paragraph/paragraph--card-item.html.twig #}
+<article{{ attributes.addClass(['card', 'gsFade']) }}>
+
+  <div class="card__content">
+    {% if paragraph.field_title is not empty %}
+      <h3 class="card__title">{{ content.field_title }}</h3>
+    {% endif %}
+
+    {% if paragraph.field_texte is not empty %}
+      <div class="card__text">{{ content.field_texte }}</div>
+    {% endif %}
+
+    {% if paragraph.field_link is not empty %}
+      <div class="card__link">{{ content.field_link }}</div>
+    {% endif %}
+  </div>
+
+  {% if paragraph.field_media is not empty and paragraph.field_media.entity %}
+    <div class="card__media card__media--{{ paragraph.field_media.entity.bundle() }}">
+      {{ content.field_media }}
+    </div>
+  {% endif %}
+
+</article>

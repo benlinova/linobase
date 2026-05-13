@@ -24,26 +24,44 @@ gsap:
     'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js': {type: external}
     'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollToPlugin.min.js': {type: external}
     'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js': {type: external}  
-
-swiper:
-  version: 12.0
-  css:
-    theme:
-      https://unpkg.com/swiper@12/swiper-bundle.min.css: {}
-      css/swiper.css: {}
-  js:
-    https://unpkg.com/swiper@12/swiper-bundle.min.js: { type: external, minified: true }
-    js/linobase.swiper.js: {}
-  dependencies:
-    - core/drupal
-    - core/once
 global-scripting:
   version: 1.1
   js:
     js/linobase.custom.js: {}
   dependencies:
-    - linobase/swiper
+    - core/drupal
+    - core/once
+animations:
+  version: 1.0
+  js:
+    js/linobase.animations.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
     - linobase/gsap
+swiper:
+  version: 12.0
+  css:
+    theme:
+      https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css: {}
+      css/swiper.css: {}
+  js:
+    https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js: { type: external, minified: true }
+    js/linobase.swiper.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+klaro:
+  css:
+    theme:
+      https://cdn.jsdelivr.net/npm/klaro@0.7.18/dist/klaro.min.css: { type: external }
+      css/klaro-overrides.css: {}
+  js:
+    js/klaro-config.js: {}
+    https://cdn.jsdelivr.net/npm/klaro@0.7.18/dist/klaro.min.js: { type: external }
+  dependencies:
+    - core/drupal
+    - core/drupalSettings    
 glightbox:
   version: 3.1.0
   css:
@@ -54,3 +72,71 @@ glightbox:
     js/linobase.glightbox.js: {}
   dependencies:
     - linobase/global-scripting
+component.hero:
+  version: 1.0
+  css:
+    theme:
+      css/hero.css: {}
+  dependencies:
+    - linobase/global-styling
+    - linobase/animations    
+component.section:
+  version: 1.0
+  css:
+    theme:
+      css/section.css: {}
+  dependencies:
+    - linobase/global-styling
+component.cta:
+  version: 1.0
+  css:
+    theme:
+      css/cta.css: {}
+  dependencies:
+    - linobase/global-styling
+component.cards:
+  version: 1.0
+  css:
+    theme:
+      css/cards.css: {}
+  dependencies:
+    - linobase/global-styling
+    - linobase/animations
+component.paragraph-cta:
+  version: 1.0
+  css:
+    theme:
+      css/paragraph-cta.css: {}
+  dependencies:
+    - linobase/global-styling
+    - linobase/component.cta
+component.media_text:
+  version: 1.0
+  css:
+    theme:
+      css/media_text.css: {}
+  dependencies:
+    - linobase/global-styling
+component.keyfigures:
+  version: 1.0
+  js:
+    js/linobase.keyfigures.js: {}
+  css:
+    theme:
+      css/key-figures.css: {}
+  dependencies:
+    - linobase/global-styling
+component.timeline:
+  css:
+    theme:
+      css/timeline.css: {}
+  dependencies: 
+    - linobase/animations      
+component.gallery:
+  css:
+    theme:
+      css/gallery.css: {}
+component.colonnes:
+  css:
+    theme:
+      css/colonnes.css: {}   

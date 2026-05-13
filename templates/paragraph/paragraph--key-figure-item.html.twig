@@ -1,0 +1,27 @@
+{# templates/paragraph/paragraph--key-figure-item.html.twig #}
+<article{{ attributes.addClass('c-keyfigure') }}>
+
+  {% if paragraph.field_media is not empty and paragraph.field_media.entity %}
+    <div class="c-keyfigure__icon">
+      {{ content.field_media }}
+    </div>
+  {% endif %}
+
+  <div class="c-keyfigure__body">
+    <div class="c-keyfigure__value-wrap">
+      <span class="c-keyfigure__value" data-target="{{ paragraph.field_value.value|default(0) }}">0</span>
+      {% if paragraph.field_suffix is not empty %}
+        <span class="c-keyfigure__suffix">{{ content.field_suffix }}</span>
+      {% endif %}
+    </div>
+
+    {% if paragraph.field_label is not empty %}
+      <div class="c-keyfigure__label">{{ content.field_label }}</div>
+    {% endif %}
+
+    {% if paragraph.field_texte is not empty %}
+      <div class="c-keyfigure__text">{{ content.field_texte }}</div>
+    {% endif %}
+  </div>
+
+</article>

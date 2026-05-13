@@ -1,0 +1,212 @@
+/* ==================================================
+   HERO – Linobase
+   ================================================== */
+@import "../variables";
+
+/* Base */
+.c-hero {
+  min-height: clamp(320px, 45vh, 600px);
+  padding-block: clamp(4rem, 8vw, 8rem);
+  padding: calc(#{$spacing-unit} * 4) 0;
+  font-family: $font-primary;
+  color: $primary;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    gap: calc(#{$spacing-unit} * 3);
+  }
+
+  &__content {
+    flex: 1 1 50%;
+    max-width: 42rem;
+  }
+
+  &__media {
+    flex: 0 1 480px;
+    display: flex;
+    justify-content: center;
+    transform: translateY(1.5rem);
+    /* évite l’image trop massive */
+    max-width: 480px;
+    margin-left: auto;
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+
+  &__title {
+    font-family: $font-headings;
+    line-height: $heading-line-height;
+
+    /* impact visuel */
+    font-weight: 800;
+    letter-spacing: -0.02em;
+
+    /* taille responsive simple */
+    font-size: clamp(2rem, 3vw, 3.25rem);
+
+    margin-bottom: calc(#{$spacing-unit} * 1.25);
+
+    /* accent discret */
+    position: relative;
+  }
+
+  /* Accent “trait” sous le titre */
+  &__title::after {
+    content: "";
+    display: block;
+    width: 4.5rem;
+    height: 0.35rem;
+    margin-top: calc(#{$spacing-unit} * 0.75);
+    border-radius: 999px;
+    background-color: $secondary;
+  }
+
+  &__text {
+    font-size: calc(#{$body-font-size} * 1.05);
+    line-height: 1.55;
+    margin-bottom: calc(#{$spacing-unit} * 1.75);
+  }
+
+  &__points {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 calc(#{$spacing-unit} * 2.25);
+    margin-bottom: calc(#{$spacing-unit} * 2.25);
+    background-color: rgba($secondary, 0.08);
+    padding: calc(#{$spacing-unit} * 1.25);
+    border-radius: 0.75rem;
+    li {
+      position: relative;
+      padding-left: calc(#{$spacing-unit} * 1.5);
+      margin-bottom: calc(#{$spacing-unit} * 0.5);
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.6em;
+        width: 0.5em;
+        height: 0.5em;
+        border-radius: 50%;
+        background-color: $secondary;
+      }
+    }
+  }
+
+  &__cta {
+    display: flex;
+    gap: $spacing-unit;
+    flex-wrap: wrap;
+  }
+}
+
+/* ==================================================
+   VARIANTS
+   ================================================== */
+
+/* Image à droite (default) */
+.c-hero--default {
+  .c-hero__inner {
+    flex-direction: row;
+  }
+}
+
+/* Image à gauche */
+.c-hero--alt {
+  .c-hero__inner {
+    flex-direction: row-reverse;
+  }
+  .c-hero__media {
+    margin-left: 0;
+    margin-right: auto;
+  }
+}
+
+/* Contenu centré */
+.c-hero--centered {
+  text-align: center;
+  .c-hero__content {
+    max-width: 48rem; /* on peut élargir un peu au centre */
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .c-hero__title::after {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .c-hero__media {
+    transform: none;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 420px;
+  }
+  .c-hero__inner {
+    flex-direction: column;
+  }
+
+  .c-hero__points {
+    display: flex;
+    max-width: 40rem;
+    margin-left: auto;
+    margin-right: auto;
+    flex-direction: column;
+    align-items: flex-start; /* puces alignées correctement */
+    text-align: left; /* évite les retours bizarres */
+    li {
+      /* on garde la mécanique des puces, mais on stabilise l’alignement */
+      padding-left: calc(#{$spacing-unit} * 1.5);
+      &::before {
+        left: 0;
+      }
+    }
+  }
+
+  .c-hero__cta {
+    justify-content: center;
+  }
+}
+
+/* Version compacte */
+.c-hero--compact {
+  padding: calc(#{$spacing-unit} * 2) 0;
+
+  .c-hero__media {
+    display: none;
+  }
+}
+/* ==================================================
+   RESPONSIVE
+   ================================================== */
+
+@media (max-width: 768px) {
+  .c-hero,
+  .c-hero--default,
+  .c-hero--alt,
+  .c-hero--centered {
+    .c-hero__inner {
+      flex-direction: column;
+    }
+
+    .c-hero__content {
+      max-width: 100%;
+    }
+
+    .c-hero__media {
+      order: -1;
+      transform: none;
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+}
+
+@media (max-width: 992px) {
+  .c-hero__media {
+    transform: none;
+  }
+}

@@ -1,6 +1,6 @@
 {
         "name": "linobase",
-        "version": "1.3.0",
+        "version": "1.4.0",
         "description": "Theme de base pour les sites LINOVA",
         "dependencies": {
                 "bootstrap": "^5.3.7"

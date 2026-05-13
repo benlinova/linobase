@@ -1,0 +1,25 @@
+{# templates/paragraph/paragraph--key-figures.html.twig #}
+{{ attach_library('linobase/component.keyfigures') }}
+
+{% set columns = paragraph.field_columns.value ? : 3 %}
+
+{% set classes = ['c-keyfigures', 'c-keyfigures--cols-' ~ columns] %}
+
+<section {{ attributes.addClass(classes) }}>
+  <div class="container">
+    <div class="c-keyfigures__panel">
+      {% if paragraph.field_title is not empty or paragraph.field_intro is not empty %}
+        <header class="c-keyfigures__header">
+          {% if paragraph.field_title is not empty %}
+            <h2 class="c-keyfigures__title">{{ content.field_title }}</h2>
+          {% endif %}
+          {% if paragraph.field_intro is not empty %}
+            <div class="c-keyfigures__intro">{{ content.field_intro }}</div>
+          {% endif %}
+        </header>
+      {% endif %}
+
+      <div class="c-keyfigures__grid">{{ content.field_items }}</div>
+    </div>
+  </div>
+</section>

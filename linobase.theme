@@ -6,64 +6,113 @@
  *
  * Place your custom PHP code in this file.
  */
-function linobase_preprocess_links(&$variables) {
+
+use Drupal\node\Entity\Node;
+
+function linobase_preprocess_links(&$variables)
+{
   if (isset($variables['links']['node-readmore'])) {
     $variables['links']['node-readmore']['link']['#options']['attributes']['class'][] = 'btn btn-primary';
     $icon = ' <i class="fa-solid fa-circle-chevron-right"></i>';
     $link_content = $variables['links']['node-readmore']['link']['#title'];
 
-    $formattedIcon = \Drupal\Core\Render\Markup::create( $link_content.$icon);
+    $formattedIcon = \Drupal\Core\Render\Markup::create($link_content . $icon);
     $variables['links']['node-readmore']['link']['#title'] = $formattedIcon;
-    //$variables['links']['node-readmore']['link']['#title'] = $formattedIcon;
-    //debug($variables);
+
   }
 
   if (isset($variables['links']['comment-add'])) {
     $variables['links']['comment-add']['link']['#options']['attributes']['class'][] = 'btn btn-primary';
   }
-
 }
 
 /**
  * @param $variables
  */
-function  linobase_preprocess_field(&$variables){
-    if ($variables['element']['#field_name'] == 'field_media_image') {
-        foreach (array_keys($variables['items']) as $index) {
-            $variables['items'][$index]['content']['#item_attributes']['class'][] = 'my-img-class';
-        }
+function  linobase_preprocess_field(&$variables)
+{
+  if ($variables['element']['#field_name'] == 'field_media_image') {
+    foreach (array_keys($variables['items']) as $index) {
+      $variables['items'][$index]['content']['#item_attributes']['class'][] = 'my-img-class';
     }
-    
-    if ($variables['element']['#field_name'] == 'field_caption_galerie' || $variables['element']['#field_name'] == 'field_media_image_1'  ) {
-        $media = $variables['element']['#object'];
-        
-        //debug($media->toArray());
-        
-        //exit;
-        //
-        $variables['media_id'] = $media->Id();
-        
-        
-    }
-    
+  }
+
+  if ($variables['element']['#field_name'] == 'field_caption_galerie' || $variables['element']['#field_name'] == 'field_media_image_1') {
+    $media = $variables['element']['#object'];
+
+    $variables['media_id'] = $media->Id();
+  }
 }
 
-function linobase_preprocess_image(&$variables) { 
-    //echo "hook";
-    
-    $variables['media_id']=1258;
-    //dump($variables);
-}
 
-function linobase_preprocess_image_formatter(&$variables) {
-    if($variables['image_style']== 'thumbnail_liste'){
-        //dump($variables);
-    }
-    
-}
-
-function linobase_theme_suggestions_image_formatter_alter(array &$suggestions, array $variables) {
+function linobase_theme_suggestions_image_formatter_alter(array &$suggestions, array $variables)
+{
   $entity = $variables['item']->getEntity();
   $field_name = $variables['item']->getParent()->getName();
   $suggestions[] = 'image_formatter__' . $entity->getEntityTypeId() . '__' . $entity->bundle() . '__' . $field_name;
+}
+function linobase_preprocess_node(array &$variables)
+{
+  $variables['site_logo'] = \Drupal::theme()->getActiveTheme()->getLogo();
+  $node = $variables['node'];
+
+  if (!$node instanceof Node) {
+    return;
+  }
+
+  // On cible uniquement les pages légales.
+  if ($node->bundle() !== 'page_legale') {
+    return;
+  }
+
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $infos = $storage->loadByProperties([
+    'type' => 'information_du_site',
+    'status' => 1,
+  ]);
+
+  if (empty($infos)) {
+    return;
+  }
+
+  /** @var \Drupal\node\Entity\Node $info_site */
+  $info_site = reset($infos);
+
+  $variables['legal_placeholders'] = [
+    '%%nom_site%%' => $info_site->get('field_nom_site')->value ?? '',
+    '%%raison_sociale%%' => $info_site->get('field_raison_sociale')->value ?? '',
+    '%%adresse%%' => $info_site->get('field_adresse')->value ?? '',
+    '%%siret%%' => $info_site->get('field_siret')->value ?? '',
+    '%%directeur_publication%%' => $info_site->get('field_directeur_publication')->value ?? '',
+    '%%hebergeur_nom%%' => $info_site->get('field_hebergeur_nom')->value ?? '',
+    '%%hebergeur_adresse%%' => $info_site->get('field_hebergeur_adresse')->value ?? '',
+  ];
+  
+}
+
+/**
+ * Implements hook_preprocess_html().
+ */
+
+use Drupal\Core\Routing\AdminContext;
+
+function linobase_preprocess_html(array &$variables)
+{
+  $gtm_id = \Drupal::service('settings')->get('linobase_gtm_id', '');
+
+  // Expose uniquement si renseigné.
+  if (is_string($gtm_id) && $gtm_id !== '') {
+    $variables['#attached']['drupalSettings']['linobase']['gtmId'] = $gtm_id;
+  }
+
+
+  $admin_context = \Drupal::service('router.admin_context');
+  $route_object = \Drupal::routeMatch()->getRouteObject();
+  $is_admin_route = $route_object && $admin_context->isAdminRoute($route_object);
+
+  if (!$is_admin_route) {
+    $variables['#attached']['library'][] = 'linobase/global-styling';
+    $variables['#attached']['library'][] = 'linobase/global-linova';
+    $variables['#attached']['library'][] = 'linobase/klaro';
+  }
 }

@@ -1,0 +1,166 @@
+/* ==================================================
+   Key Figures – Linobase
+   (CSS only – animation gérée en JS ensuite)
+   ================================================== */
+
+@import "../variables";
+
+/* --------------------------------------------------
+   Section
+-------------------------------------------------- */
+.c-keyfigures {
+ margin-top: calc(#{$spacing-unit} * 2);
+  padding: calc(#{$spacing-unit} * 2.25) 0;
+  background-color: rgba($primary, 0.04);
+
+  .c-keyfigures__header {
+    text-align: center;
+    margin-bottom: calc(#{$spacing-unit} * 2);
+  }
+
+  .c-keyfigures__title {
+    margin: 0;
+  }
+
+  .c-keyfigures__intro {
+    margin-top: calc(#{$spacing-unit} * 0.75);
+    max-width: 70ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+.c-keyfigures__panel {
+  background: #fff;
+  border-radius: 1.5rem;
+  padding: calc(#{$spacing-unit} * 2);
+  border: 1px solid rgba(0, 0, 0, .06);
+}
+@media (max-width: 575px) {
+  .c-keyfigures {
+    margin-top: calc(#{$spacing-unit} * 1.5);
+  }
+}
+
+/* --------------------------------------------------
+   Grid
+-------------------------------------------------- */
+/* Grid sur le wrapper réel Drupal */
+.c-keyfigures__grid > .field > .field__items {
+  display: grid;
+  gap: calc(#{$spacing-unit} * 2);
+}
+
+.c-keyfigures--cols-2 .c-keyfigures__grid > .field > .field__items {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.c-keyfigures--cols-3 .c-keyfigures__grid > .field > .field__items {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.c-keyfigures--cols-4 .c-keyfigures__grid > .field > .field__items {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 991px) {
+  .c-keyfigures--cols-3 .c-keyfigures__grid > .field > .field__items,
+  .c-keyfigures--cols-4 .c-keyfigures__grid > .field > .field__items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575px) {
+  .c-keyfigures__grid > .field > .field__items {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sécurité overflow */
+.c-keyfigures__grid > .field > .field__items > .field__item {
+  min-width: 0;
+}
+/* --------------------------------------------------
+   Item
+-------------------------------------------------- */
+.c-keyfigure {
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(#{$spacing-unit} * 0.75);
+}
+
+/* Icône */
+.c-keyfigure__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: rgba($primary, 0.08);
+
+  display: grid;
+  place-items: center;
+
+  .field {
+    margin: 0;
+  }
+
+  svg,
+  img {
+    width: 28px;
+    height: 28px;
+    display: block;
+  }
+}
+
+/* Valeur */
+.c-keyfigure__value-wrap {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.c-keyfigure__value {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1;
+  color: $primary;
+}
+
+/* Suffixe (% € + ans…) */
+.c-keyfigure__suffix {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-left: 0.15rem;
+  opacity: 0.85;
+}
+
+/* Libellé */
+.c-keyfigure__label {
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Texte optionnel */
+.c-keyfigure__text {
+  max-width: 32ch;
+
+  .field {
+    margin: 0;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+/* --------------------------------------------------
+   Motion safe (fallback)
+-------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .c-keyfigure__value {
+    transition: none;
+  }
+}

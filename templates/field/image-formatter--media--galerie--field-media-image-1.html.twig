@@ -11,7 +11,7 @@
  * @see template_preprocess_image_formatter()
  */
 #}
-
+{{ attach_library('linobase/glightbox') }}
 {% if url %}
   {{ link(image, url,{ 'class':['glightbox'],'data-glightbox':['description: ' ~ image["#title"]~';type: image'] } ) }}
 {% else %}

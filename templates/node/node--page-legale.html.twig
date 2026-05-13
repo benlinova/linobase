@@ -1,0 +1,15 @@
+{% set texte = content.field_texte|render %}
+
+{% if legal_placeholders is defined and legal_placeholders is not empty %}
+  {% set texte = texte|replace(legal_placeholders) %}
+{% endif %}
+
+<article class="node node--type-page-legale c-legal-page">
+  <div class="container">
+
+
+    <div class="c-legal-page__content">
+      {{ texte|raw }}
+    </div>
+  </div>
+</article>

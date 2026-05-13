@@ -1,1 +1,237 @@
-@import url('//cdn.jsdelivr.net/npm/bootstrap@3.4.0/dist/css/bootstrap.css');
+@charset "UTF-8";
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap");
+/* ============================
+   VARIABLES SCSS & CSS
+   ============================ */
+/* ---- Fonts ---- */
+/* ---- Couleurs ---- */
+/* ---- Typographie ---- */
+/* ---- Espacements ---- */
+/* ---- CKEditor / contenu éditorial ---- */
+/* ============================
+   VARIABLES SCSS & CSS
+   ============================ */
+/* ---- Fonts ---- */
+/* ---- Couleurs ---- */
+/* ---- Typographie ---- */
+/* ---- Espacements ---- */
+/* ---- CKEditor / contenu éditorial ---- */
+/*
+Fichier permettant un affichage optimisé de CKEditor notamment lors de la création
+et modification d'un contenu si le thème du site est sélectionné.
+Mettre ici les éléments spécifiques aux dialogues / UI admin.
+*/
+@media screen and (min-width: 768px) {
+  .ui-dialog--narrow.entity-select-dialog .entity-embed-dialog-step--select {
+    min-width: auto;
+  }
+}
+@media screen and (min-width: 1000px) {
+  .ui-dialog--narrow.entity-select-dialog .entity-embed-dialog-step--select {
+    min-width: auto;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .ui-dialog--narrow.entity-select-dialog .entity-embed-dialog-step--select {
+    min-width: auto;
+  }
+}
+.modal-body.ui-dialog-content {
+  overflow: visible !important;
+}
+
+/* ============================
+   CKEditor content stylesheet
+   À compiler vers css/ckeditor.css
+   ============================ */
+/* ---- Variables dédiées à l’éditeur ---- */
+/* ---- Typographie éditoriale ---- */
+/* ---- Styles confinés au contenu CKEditor ---- */
+.ck-content {
+  font-family: "Outfit", sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #212529;
+  background: #ffffff;
+  max-width: auto;
+  margin: 0 auto;
+}
+.ck-content p,
+.ck-content ul,
+.ck-content ol,
+.ck-content blockquote,
+.ck-content table {
+  margin-top: 0;
+}
+.ck-content p {
+  margin-bottom: 1rem;
+}
+.ck-content h2 {
+  font-family: "Outfit", sans-serif;
+  line-height: 1.2;
+  color: #360675;
+  font-size: clamp(1.25rem, 4vw, 2rem);
+  font-weight: 700;
+}
+.ck-content h3 {
+  font-family: "Outfit", sans-serif;
+  line-height: 1.2;
+  color: #360675;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.ck-content h4 {
+  font-family: "Outfit", sans-serif;
+  line-height: 1.2;
+  color: #360675;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.ck-content h2,
+.ck-content h3,
+.ck-content h4 {
+  color: #360675;
+  line-height: 1.2;
+}
+.ck-content h2 a,
+.ck-content h3 a,
+.ck-content h4 a {
+  color: inherit;
+  text-decoration: none;
+}
+.ck-content h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 2rem 0 0.75rem;
+}
+.ck-content h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 1.5rem 0 0.75rem;
+}
+.ck-content h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 1.25rem 0 0.75rem;
+}
+.ck-content a {
+  color: #360675;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+  -webkit-transition: color 0.25s ease;
+  transition: color 0.25s ease;
+}
+.ck-content a:hover {
+  color: rgb(27.1317073171, 3.0146341463, 58.7853658537);
+}
+.ck-content ul,
+.ck-content ol {
+  margin-bottom: 1rem;
+  padding-left: 1.4rem;
+}
+.ck-content li + li {
+  margin-top: 0.25rem;
+}
+.ck-content blockquote {
+  margin: 1.5rem 0;
+  padding-left: 1rem;
+  border-left: 4px solid #5dbcb4;
+  color: rgba(33, 37, 41, 0.85);
+  font-style: italic;
+}
+.ck-content img {
+  max-width: 100%;
+  height: auto;
+}
+.ck-content figure {
+  margin: 1.25rem 0;
+}
+.ck-content table {
+  width: 100%;
+  margin-bottom: 1rem;
+  border-collapse: collapse;
+}
+.ck-content table th,
+.ck-content table td {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #d9dee3;
+  vertical-align: top;
+}
+.ck-content table th {
+  background: #f1f4f7;
+  font-weight: 600;
+}
+.ck-content table.table-striped tbody tr:nth-child(odd) {
+  background: #f7f9fb;
+}
+.ck-content p.intro {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  font-weight: 500;
+}
+.ck-content a.btn,
+.ck-content .btn {
+  padding: 14px 28px;
+  font-size: 16px;
+  letter-spacing: 0.3px;
+  display: inline-block;
+  border-radius: 10rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 1px solid transparent;
+  -webkit-transition: background-position 0.35s ease, color 0.25s ease, border-color 0.25s ease, -webkit-transform 0.2s ease;
+  transition: background-position 0.35s ease, color 0.25s ease, border-color 0.25s ease, -webkit-transform 0.2s ease;
+  transition: background-position 0.35s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+  transition: background-position 0.35s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease, -webkit-transform 0.2s ease;
+}
+.ck-content a.btn.btn-primary,
+.ck-content .btn.btn-primary {
+  background: linear-gradient(120deg, #360675 0%, #360675 50%, #5dbcb4 50%, #5dbcb4 100%);
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  letter-spacing: 0.3px;
+  position: relative;
+  z-index: 2;
+  -webkit-transition: background-position 0.4s ease, -webkit-transform 0.3s ease;
+  transition: background-position 0.4s ease, -webkit-transform 0.3s ease;
+  transition: background-position 0.4s ease, transform 0.3s ease;
+  transition: background-position 0.4s ease, transform 0.3s ease, -webkit-transform 0.3s ease;
+}
+.ck-content a.btn.btn-primary:hover,
+.ck-content .btn.btn-primary:hover {
+  background-position: 100% 50%;
+  -webkit-transform: translateY(-3px);
+          transform: translateY(-3px);
+  color: #fff;
+}
+.ck-content a.btn.btn-secondary,
+.ck-content .btn.btn-secondary {
+  background: #5dbcb4;
+  color: #fff;
+  border-color: #5dbcb4;
+}
+.ck-content a.btn.btn-secondary:hover,
+.ck-content .btn.btn-secondary:hover {
+  background: rgb(70.2768558952, 169.9231441048, 161.5318777293);
+  border-color: rgb(70.2768558952, 169.9231441048, 161.5318777293);
+  color: #fff;
+}
+.ck-content a.btn.btn-outline-primary,
+.ck-content .btn.btn-outline-primary {
+  background: transparent;
+  color: #360675;
+  border-color: #360675;
+}
+.ck-content a.btn.btn-outline-primary:hover,
+.ck-content .btn.btn-outline-primary:hover {
+  background: #360675;
+  color: #fff;
+}
+.ck-content .text-center {
+  text-align: center;
+}

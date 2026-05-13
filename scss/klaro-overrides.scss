@@ -1,0 +1,107 @@
+@import "_variables.scss";
+
+
+
+#klaro {
+  .klaro {
+    .cookie-notice {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      left: auto;
+      top: auto;
+
+      width: min(420px, calc(100vw - 32px));
+      max-width: 420px;
+
+      border-radius: 14px;
+      overflow: hidden;
+      z-index: 9999;
+
+      font-family: $font-primary;
+      border: 1px solid rgba(0, 0, 0, .12);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .16);
+
+      .cn-body {
+        padding: 14px 14px 12px;
+
+        p {
+          margin: 0 0 10px 0;
+          font-size: 14px;
+          line-height: 1.35;
+
+          span {
+            color: inherit;
+          }
+        }
+
+        .cn-ok {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+
+          /* Lien "Personnaliser" */
+          .cn-learn-more {
+            color: #fff;  
+            text-decoration: underline;
+
+            &:hover {
+              color: $secondary;
+            }
+          }
+
+          .cn-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+
+            .cm-btn {
+              border-radius: 10px;
+              padding: 10px 12px;
+              font-weight: 600;
+              cursor: pointer;
+              font-family: $font-primary;
+              border: 1px solid rgba(0, 0, 0, .12);
+              background: transparent;
+            }
+
+            /* Bouton "Tout refuser" */
+            .cn-decline {
+              color: #fff;  
+              border-color: rgba(0, 0, 0, .18);
+
+              &:hover {
+                border-color: $primary;
+              }
+            }
+
+            /* Bouton "C'est bon." (accept) — dans ton HTML: cm-btn-success */
+            .cm-btn-success {
+              background: $primary;
+              border-color: $primary;
+              color: #fff;
+
+              &:hover {
+                filter: brightness(1.05);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 520px) {
+  #klaro {
+    .klaro {
+      .cookie-notice {
+        right: 10px;
+        left: 10px;
+        bottom: 10px;
+        width: auto;
+        max-width: none;
+      }
+    }
+  }
+}

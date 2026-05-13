@@ -1,0 +1,197 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap");
+@import "_variables.scss";
+@import "_buttons.scss";
+@import "_editor-dialog.scss";
+@import "_typography.scss";
+
+/* ============================
+   CKEditor content stylesheet
+   À compiler vers css/ckeditor.css
+   ============================ */
+
+/* ---- Variables dédiées à l’éditeur ---- */
+$editor-text-color: #212529 !default;
+$editor-bg: #ffffff !default;
+$editor-max-width: auto !default;
+$editor-link-color: $primary !default;
+$editor-link-hover-color: darken($primary, 12%) !default;
+$editor-blockquote-border: $secondary !default;
+$editor-table-border: #d9dee3 !default;
+$editor-table-striped: #f7f9fb !default;
+
+/* ---- Typographie éditoriale ---- */
+$editor-font-family: $font-primary !default;
+$editor-font-size: $body-font-size !default;
+$editor-line-height: 1.65 !default;
+
+$editor-h2-size: 2rem !default;
+$editor-h3-size: 1.5rem !default;
+$editor-h4-size: 1.25rem !default;
+$editor-h2-weight: 700 !default;
+$editor-h3-weight: 700 !default;
+$editor-h4-weight: 600 !default;
+$editor-heading-line-height: $heading-line-height !default;
+$editor-h2-margin-top: 2rem !default;
+$editor-h3-margin-top: 1.5rem !default;
+$editor-h4-margin-top: 1.25rem !default;
+$editor-heading-margin-bottom: .75rem !default;
+
+$editor-paragraph-margin-bottom: 1rem !default;
+$editor-list-margin-bottom: 1rem !default;
+$editor-list-padding-left: 1.4rem !default;
+$editor-blockquote-padding-left: 1rem !default;
+$editor-blockquote-margin: 1.5rem 0 !default;
+$editor-table-cell-padding: .65rem .8rem !default;
+
+/* ---- Styles confinés au contenu CKEditor ---- */
+.ck-content {
+  font-family: $editor-font-family;
+  font-size: $editor-font-size;
+  line-height: $editor-line-height;
+  color: $editor-text-color;
+  background: $editor-bg;
+  max-width: $editor-max-width;
+  margin: 0 auto;
+
+  p,
+  ul,
+  ol,
+  blockquote,
+  table {
+    margin-top: 0;
+  }
+
+  p {
+    margin-bottom: $editor-paragraph-margin-bottom;
+  }
+  h2 {
+    @include h2-style;
+  }
+
+  h3 {
+    @include h3-style;
+  }
+
+  h4 {
+    @include h4-style;
+  }
+  h2,
+  h3,
+  h4 {
+    color: $primary;
+    line-height: $editor-heading-line-height;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+  }
+
+  h2 {
+    font-size: $editor-h2-size;
+    font-weight: $editor-h2-weight;
+    margin: $editor-h2-margin-top 0 $editor-heading-margin-bottom;
+  }
+
+  h3 {
+    font-size: $editor-h3-size;
+    font-weight: $editor-h3-weight;
+    margin: $editor-h3-margin-top 0 $editor-heading-margin-bottom;
+  }
+
+  h4 {
+    font-size: $editor-h4-size;
+    font-weight: $editor-h4-weight;
+    margin: $editor-h4-margin-top 0 $editor-heading-margin-bottom;
+  }
+
+  a {
+    color: $editor-link-color;
+    text-decoration: underline;
+    text-underline-offset: 0.12em;
+    transition: color 0.25s ease;
+
+    &:hover {
+      color: $editor-link-hover-color;
+    }
+  }
+
+  ul,
+  ol {
+    margin-bottom: $editor-list-margin-bottom;
+    padding-left: $editor-list-padding-left;
+  }
+
+  li + li {
+    margin-top: .25rem;
+  }
+
+  blockquote {
+    margin: $editor-blockquote-margin;
+    padding-left: $editor-blockquote-padding-left;
+    border-left: 4px solid $editor-blockquote-border;
+    color: rgba($editor-text-color, .85);
+    font-style: italic;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  figure {
+    margin: 1.25rem 0;
+  }
+
+  table {
+    width: 100%;
+    margin-bottom: 1rem;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: $editor-table-cell-padding;
+      border: 1px solid $editor-table-border;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f4f7;
+      font-weight: 600;
+    }
+  }
+
+  table.table-striped tbody tr:nth-child(odd) {
+    background: $editor-table-striped;
+  }
+
+  p.intro {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    font-weight: 500;
+  }
+
+  a.btn,
+  .btn {
+    @include btn-base;
+  }
+
+  a.btn.btn-primary,
+  .btn.btn-primary {
+    @include btn-primary;
+  }
+
+  a.btn.btn-secondary,
+  .btn.btn-secondary {
+    @include btn-secondary;
+  }
+
+  a.btn.btn-outline-primary,
+  .btn.btn-outline-primary {
+    @include btn-outline-primary;
+  }
+
+  .text-center {
+    text-align: center;
+  }
+}

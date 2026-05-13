@@ -1,0 +1,25 @@
+{# paragraph--cards.html.twig #}
+{% set classes = [
+  'cards',
+  paragraph.field_variant.value ? 'cards--' ~ paragraph.field_variant.value,
+  paragraph.field_columns.value ? 'cards--cols-' ~ paragraph.field_columns.value
+] %}
+{{ attach_library('linobase/component.cards') }}
+
+<section{{ attributes.addClass(classes) }}>
+  <div class="cards__inner">
+
+    {% if content.field_title %}
+      <h2 class="cards__title">{{ content.field_title }}</h2>
+    {% endif %}
+
+    {% if content.field_intro %}
+      <div class="cards__intro">{{ content.field_intro }}</div>
+    {% endif %}
+
+    <div class="cards__grid">
+      {{ content.field_items }}
+    </div>
+
+  </div>
+</section>

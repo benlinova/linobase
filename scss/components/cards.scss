@@ -1,0 +1,215 @@
+/* assets/scss/components/_cards.scss (ou le fichier compilé de ta lib linobase.cards) */
+
+/* ---------------------------------------
+  Cards (wrapper)
+--------------------------------------- */
+.cards__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cards__title { margin: 0; }
+
+.cards__intro {
+  margin: 0;
+  max-width: 70ch;
+}
+
+/* ---------------------------------------
+  Grid (wrapper Drupal: field_items)
+--------------------------------------- */
+.cards__grid > .field > .field__items {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.cards--cols-2 .cards__grid > .field > .field__items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cards--cols-3 .cards__grid > .field > .field__items { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cards--cols-4 .cards__grid > .field > .field__items { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+@media (max-width: 991px) {
+  .cards--cols-3 .cards__grid > .field > .field__items,
+  .cards--cols-4 .cards__grid > .field > .field__items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575px) {
+  .cards__grid > .field > .field__items { grid-template-columns: 1fr; }
+}
+
+.cards__grid > .field > .field__items > .field__item {
+  min-width: 0;
+  height: 100%;
+}
+
+/* ---------------------------------------
+  Card (base + equal height implicite)
+--------------------------------------- */
+.cards__grid > .field > .field__items > .field__item > .card {
+  height: 100%;
+}
+
+.card {
+  padding: 1.25rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(0, 0, 0, .10);
+  background: #fff;
+
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .10);
+  border-color: rgba(0, 0, 0, .16);
+}
+
+/* contenu en colonne, lien en bas si présent */
+.card__content {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.card__title {
+  margin: 0;
+  line-height: 1.15;
+}
+
+.card__text { margin: 0; }
+
+/* neutralise wrappers field */
+.card__text .field,
+.card__link .field,
+.card__media .field {
+  margin: 0;
+}
+
+.card__text p { margin: 0; }
+
+.card__link {
+  margin-top: auto;
+}
+
+/* CTA default (variant default = style bouton) */
+.cards--default .card__link a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+
+  font-weight: 600;
+  text-decoration: none;
+
+  padding: .5rem .75rem;
+  border-radius: .75rem;
+
+  border: 1px solid rgba(0, 0, 0, .12);
+  transition: background .15s ease, border-color .15s ease, transform .15s ease;
+}
+
+.cards--default .card__link a:hover {
+  border-color: rgba(0, 0, 0, .20);
+  background: rgba(0, 0, 0, .03);
+  transform: translateY(-1px);
+}
+
+/* ---------------------------------------
+  Media: normalisation (image vs icone)
+--------------------------------------- */
+.card__media {
+  margin-top: .25rem;
+}
+
+.card__media--image img {
+  width: 100%;
+  height: auto;
+  display: block;
+
+  max-height: 180px;
+  object-fit: contain;
+
+  border-radius: .75rem;
+}
+
+/* Icône (bundle = "icone") */
+.card__media--icone {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .05);
+  display: grid;
+  place-items: center;
+}
+
+.card__media--icone img,
+.card__media--icone svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+/* ---------------------------------------
+  Variant ALT: contenu à gauche / media à droite
+--------------------------------------- */
+.cards--alt .card {
+  flex-direction: row;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.cards--alt .card__content {
+  flex: 1;
+}
+
+/* media à droite */
+.cards--alt .card__media {
+  margin-top: 0;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* image plus compacte en alt */
+.cards--alt .card__media--image img {
+  max-height: 120px;
+}
+
+/* CTA alt plus sobre (lien texte) */
+.cards--alt .card__link a {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  transform: none;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.cards--alt .card__link a:hover {
+  text-decoration: underline;
+  background: transparent;
+}
+
+/* Mobile: retour colonne */
+@media (max-width: 575px) {
+  .cards--alt .card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cards--alt .card__media {
+    margin-left: 0;
+  }
+
+  .cards--alt .card__media--image img {
+    max-height: 180px;
+  }
+}

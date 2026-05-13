@@ -1,0 +1,36 @@
+{# themes/contrib/linobase/templates/paragraph/paragraph--cta.html.twig #}
+{{ attach_library('linobase/component.paragraph-cta') }}
+
+{% set variant = paragraph.field_cta_variant.value ?: 'default' %}
+
+<section{{ attributes.addClass(['cta', 'cta--' ~ variant]) }}>
+  <div class="cta__inner container">
+
+    <div class="cta__content">
+      {% if paragraph.field_title is not empty %}
+        <h2 class="cta__title">{{ content.field_title }}</h2>
+      {% endif %}
+
+      {% if paragraph.field_intro is not empty %}
+        <div class="cta__text">{{ content.field_intro }}</div>
+      {% endif %}
+    </div>
+
+    {% if paragraph.field_cta_primary is not empty or paragraph.field_cta_secondary is not empty %}
+      <div class="cta__actions c-cta-group">
+        {% if paragraph.field_cta_primary is not empty %}
+          <div class="c-btn c-btn--primary">
+            {{ content.field_cta_primary }}
+          </div>
+        {% endif %}
+
+        {% if paragraph.field_cta_secondary is not empty %}
+          <div class="c-btn c-btn--secondary">
+            {{ content.field_cta_secondary }}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+  </div>
+</section>

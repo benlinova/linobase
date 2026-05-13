@@ -1,0 +1,27 @@
+/*
+Fichier permettant un affichage optimisé de CKEditor notamment lors de la création
+et modification d'un contenu si le thème du site est sélectionné.
+Mettre ici les éléments spécifiques aux dialogues / UI admin.
+*/
+
+@media screen and (min-width: 768px) {
+  .ui-dialog--narrow.entity-select-dialog .entity-embed-dialog-step--select {
+    min-width: auto;
+  }
+}
+
+@media screen and (min-width: 1000px) {
+  .ui-dialog--narrow.entity-select-dialog .entity-embed-dialog-step--select {
+    min-width: auto;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .ui-dialog--narrow.entity-select-dialog .entity-embed-dialog-step--select {
+    min-width: auto;
+  }
+}
+
+.modal-body.ui-dialog-content {
+  overflow: visible !important;
+}

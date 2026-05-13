@@ -14,7 +14,7 @@ $info:  #17a2b8;
 $warning:#ffc107;
 $danger:#dc3545;
 // $light:#f8f9fa;
-// $dark:#212529;
+$dark:#212529;
 
 /* ---- Typographie ---- */
 $body-font-size: 1rem;     // 16px
@@ -23,3 +23,27 @@ $heading-line-height: 1.2;
 /* ---- Espacements ---- */
 $spacing-unit: 1rem; // unité de base pour marges/paddings
 
+/* ---- CKEditor / contenu éditorial ---- */
+$editor-font-family: $font-primary;
+$editor-font-size: $body-font-size;
+$editor-line-height: 1.65;
+
+$editor-h2-size: 2rem;
+$editor-h3-size: 1.5rem;
+$editor-h4-size: 1.25rem;
+
+$editor-h2-weight: 700;
+$editor-h3-weight: 700;
+$editor-h4-weight: 600;
+
+$editor-h2-margin-top: 2rem;
+$editor-h3-margin-top: 1.5rem;
+$editor-h4-margin-top: 1.25rem;
+$editor-heading-margin-bottom: .75rem;
+
+$editor-link-color: $primary;
+$editor-link-hover-color: darken($primary, 12%);
+
+$editor-blockquote-border: $secondary;
+$editor-table-border: #d9dee3;
+$editor-table-striped: #f7f9fb;

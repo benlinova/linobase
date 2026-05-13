@@ -1,67 +1,342 @@
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+@charset "UTF-8";
+/* ============================
+   VARIABLES SCSS & CSS
+   ============================ */
+/* ---- Fonts ---- */
+/* ---- Couleurs ---- */
+/* ---- Typographie ---- */
+/* ---- Espacements ---- */
+/* ---- CKEditor / contenu éditorial ---- */
+.c-main-nav ul.navbar-nav {
+  gap: 2rem;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
 @media (max-width: 992px) {
-  ul.navbar-nav {
+  .c-main-nav ul.navbar-nav {
     width: 100%;
+    gap: 0;
   }
 }
-ul.navbar-nav .dropdown-item.active,
-ul.navbar-nav .dropdown-item:active {
-  background: #1a7897;
-}
-ul.navbar-nav li a,
-ul.navbar-nav li span {
-  font-size: 1.2rem;
+.c-main-nav ul.navbar-nav li.nav-item {
   position: relative;
 }
-ul.navbar-nav li a::before,
-ul.navbar-nav li span::before {
+.c-main-nav ul.navbar-nav li a,
+.c-main-nav ul.navbar-nav li span {
+  font-size: 1.05rem;
+  display: inline-block;
+  padding: 0.35rem 0;
+  -webkit-transition: color 0.3s ease;
+  transition: color 0.3s ease;
+}
+.c-main-nav ul.navbar-nav li a::before,
+.c-main-nav ul.navbar-nav li span::before {
+  content: "";
   position: absolute;
-  top: 100%;
+  top: calc(100% + 4px);
   left: 0;
   width: 100%;
-  height: 1px;
-  background: #0b3340;
-  content: "";
+  height: 3px;
+  background: #360675;
+  border-radius: 999px;
   opacity: 0;
-  -webkit-transition: height 0.3s, opacity 0.3s, -webkit-transform 0.3s;
-  transition: height 0.3s, opacity 0.3s, -webkit-transform 0.3s;
-  transition: height 0.3s, opacity 0.3s, transform 0.3s;
-  transition: height 0.3s, opacity 0.3s, transform 0.3s, -webkit-transform 0.3s;
-  -webkit-transform: translateY(-10px);
-  transform: translateY(-10px);
+  -webkit-transform: translateY(-6px);
+          transform: translateY(-6px);
+  -webkit-transition: opacity 0.3s ease, -webkit-transform 0.3s ease;
+  transition: opacity 0.3s ease, -webkit-transform 0.3s ease;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity 0.3s ease, transform 0.3s ease, -webkit-transform 0.3s ease;
 }
-ul.navbar-nav li span:hover,
-ul.navbar-nav li a:hover {
-  background-color: rgba(222, 222, 222, 0.2);
+.c-main-nav ul.navbar-nav li a:hover,
+.c-main-nav ul.navbar-nav li a:focus,
+.c-main-nav ul.navbar-nav li span:hover,
+.c-main-nav ul.navbar-nav li span:focus {
+  color: #360675;
 }
-ul.navbar-nav li span:hover::before,
-ul.navbar-nav li span:hover a:focus::before,
-ul.navbar-nav li span:hover a.active::before,
-ul.navbar-nav li span:hover span:hover::before,
-ul.navbar-nav li span:hover span:focus::before,
-ul.navbar-nav li span:hover span.active::before,
-ul.navbar-nav li a:hover::before,
-ul.navbar-nav li a:hover a:focus::before,
-ul.navbar-nav li a:hover a.active::before,
-ul.navbar-nav li a:hover span:hover::before,
-ul.navbar-nav li a:hover span:focus::before,
-ul.navbar-nav li a:hover span.active::before {
-  height: 5px;
+.c-main-nav ul.navbar-nav li a:hover::before,
+.c-main-nav ul.navbar-nav li a:focus::before,
+.c-main-nav ul.navbar-nav li a.active::before,
+.c-main-nav ul.navbar-nav li a.is-active::before,
+.c-main-nav ul.navbar-nav li a[aria-current=page]::before,
+.c-main-nav ul.navbar-nav li span:hover::before,
+.c-main-nav ul.navbar-nav li span:focus::before,
+.c-main-nav ul.navbar-nav li span.active::before,
+.c-main-nav ul.navbar-nav li span.is-active::before {
   opacity: 1;
-  -webkit-transform: translateY(0px);
-  transform: translateY(0px);
+  -webkit-transform: translateY(0);
+          transform: translateY(0);
 }
-
-ul.dropdown-menu li.nav-item a {
+.c-main-nav ul.navbar-nav li a.active,
+.c-main-nav ul.navbar-nav li a.is-active,
+.c-main-nav ul.navbar-nav li a[aria-current=page],
+.c-main-nav ul.navbar-nav li span.active,
+.c-main-nav ul.navbar-nav li span.is-active {
+  color: #360675;
+  font-weight: 600;
+}
+.c-main-nav ul.navbar-nav ul.dropdown-menu {
+  border: 1px solid rgba(54, 6, 117, 0.12);
+  border-radius: 0.75rem;
+  -webkit-box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+          box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  padding: 0.7rem 0;
+}
+.c-main-nav ul.navbar-nav ul.dropdown-menu li.nav-item a {
   -webkit-transition: all ease-in 0.3s;
   transition: all ease-in 0.3s;
   padding: 0.5rem 1.5rem 0.5rem 1.5rem;
   margin-bottom: 0.5rem;
 }
-ul.dropdown-menu li.nav-item a:hover {
+.c-main-nav ul.navbar-nav ul.dropdown-menu li.nav-item a:hover {
   padding: 0.5rem 1rem 0.5rem 2rem;
 }
+.c-main-nav ul.navbar-nav .nav-item.dropdown {
+  position: relative;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 0.25rem;
+}
+.c-main-nav ul.navbar-nav .nav-toggle {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  color: inherit;
+  cursor: pointer;
+  -webkit-transition: color 0.25s ease, background-color 0.25s ease;
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+.c-main-nav ul.navbar-nav .nav-toggle::after {
+  margin-left: 0;
+  -webkit-transition: -webkit-transform 0.25s ease;
+  transition: -webkit-transform 0.25s ease;
+  transition: transform 0.25s ease;
+  transition: transform 0.25s ease, -webkit-transform 0.25s ease;
+}
+.c-main-nav ul.navbar-nav .nav-toggle:hover, .c-main-nav ul.navbar-nav .nav-toggle:focus-visible {
+  color: #360675;
+  background-color: rgba(54, 6, 117, 0.08);
+  outline: none;
+  -webkit-box-shadow: none;
+          box-shadow: none;
+}
+.c-main-nav ul.navbar-nav .nav-toggle[aria-expanded=true]::after {
+  -webkit-transform: rotate(180deg);
+          transform: rotate(180deg);
+}
+.c-main-nav ul.navbar-nav .nav-item.dropdown {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 0.25rem;
+  border-radius: 0.5rem;
+}
+.c-main-nav ul.navbar-nav .nav-item.dropdown:hover .nav-link, .c-main-nav ul.navbar-nav .nav-item.dropdown:focus-within .nav-link {
+  color: #360675;
+}
+.c-main-nav ul.navbar-nav .nav-item.dropdown:hover .nav-toggle, .c-main-nav ul.navbar-nav .nav-item.dropdown:focus-within .nav-toggle {
+  color: #360675;
+}
+.c-main-nav ul.navbar-nav .nav-item.dropdown:hover, .c-main-nav ul.navbar-nav .nav-item.dropdown:focus-within {
+  background-color: rgba(54, 6, 117, 0.04);
+}
+.c-main-nav ul.navbar-nav .nav-item.dropdown:hover .nav-link::before, .c-main-nav ul.navbar-nav .nav-item.dropdown:focus-within .nav-link::before {
+  opacity: 1;
+  -webkit-transform: translateY(0);
+          transform: translateY(0);
+}
 
-ul.dropdown-menu > li.dropdown:hover > .dropdown-menu {
-  display: block;
-}/*# sourceMappingURL=menus.css.map */
+@media (max-width: 991.98px) {
+  .menu--main .navbar-nav {
+    gap: 0.5rem;
+  }
+  .menu--main .nav-item {
+    width: 100%;
+    text-align: center;
+  }
+  .menu--main .nav-item.dropdown {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    gap: 0;
+    position: relative;
+  }
+  .menu--main .nav-link,
+  .menu--main .nav-toggle {
+    color: #212529;
+    -webkit-transition: color 0.25s ease, background-color 0.25s ease;
+    transition: color 0.25s ease, background-color 0.25s ease;
+  }
+  .menu--main .nav-link {
+    position: relative;
+    -webkit-box-flex: 0;
+        -ms-flex: 0 1 auto;
+            flex: 0 1 auto;
+    display: -webkit-inline-box;
+    display: -ms-inline-flexbox;
+    display: inline-flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    min-width: 0;
+    padding: 0.35rem 0;
+    font-size: 1rem;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .menu--main .nav-link::before {
+    content: "";
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #360675;
+    border-radius: 999px;
+    opacity: 0;
+    -webkit-transform: translateY(-4px);
+            transform: translateY(-4px);
+    -webkit-transition: opacity 0.25s ease, -webkit-transform 0.25s ease;
+    transition: opacity 0.25s ease, -webkit-transform 0.25s ease;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    transition: opacity 0.25s ease, transform 0.25s ease, -webkit-transform 0.25s ease;
+  }
+  .menu--main .nav-toggle {
+    -webkit-box-flex: 0;
+        -ms-flex: 0 0 auto;
+            flex: 0 0 auto;
+    display: -webkit-inline-box;
+    display: -ms-inline-flexbox;
+    display: inline-flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-left: 0.35rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+    -webkit-box-shadow: none;
+            box-shadow: none;
+  }
+  .menu--main .nav-toggle::after {
+    margin-left: 0;
+    -webkit-transition: -webkit-transform 0.25s ease;
+    transition: -webkit-transform 0.25s ease;
+    transition: transform 0.25s ease;
+    transition: transform 0.25s ease, -webkit-transform 0.25s ease;
+  }
+  .menu--main .nav-toggle:hover, .menu--main .nav-toggle:focus-visible {
+    color: #360675;
+    background-color: rgba(54, 6, 117, 0.08);
+    outline: none;
+    -webkit-box-shadow: none;
+            box-shadow: none;
+  }
+  .menu--main .nav-toggle[aria-expanded=true] {
+    color: #360675;
+    background-color: rgba(54, 6, 117, 0.1);
+  }
+  .menu--main .nav-toggle[aria-expanded=true]::after {
+    -webkit-transform: rotate(180deg);
+            transform: rotate(180deg);
+  }
+  .menu--main .nav-item.dropdown:hover .nav-link,
+  .menu--main .nav-item.dropdown:hover .nav-toggle, .menu--main .nav-item.dropdown:focus-within .nav-link,
+  .menu--main .nav-item.dropdown:focus-within .nav-toggle {
+    color: #360675;
+  }
+  .menu--main .nav-item.dropdown:hover .nav-link::before, .menu--main .nav-item.dropdown:focus-within .nav-link::before {
+    opacity: 1;
+    -webkit-transform: translateY(0);
+            transform: translateY(0);
+  }
+  .menu--main .nav-link.active,
+  .menu--main .nav-item.active-trail > .nav-link {
+    color: #360675;
+  }
+  .menu--main .nav-link.active::before,
+  .menu--main .nav-item.active-trail > .nav-link::before {
+    opacity: 1;
+    -webkit-transform: translateY(0);
+            transform: translateY(0);
+  }
+  .menu--main .dropdown-menu {
+    position: static !important;
+    inset: auto !important;
+    -webkit-transform: none !important;
+            transform: none !important;
+    float: none !important;
+    display: none;
+    width: 100%;
+    min-width: 100%;
+    margin-top: 0.4rem;
+    padding: 0.35rem 0 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    -webkit-box-shadow: none;
+            box-shadow: none;
+    text-align: center;
+  }
+  .menu--main .dropdown-menu.show {
+    display: block;
+  }
+  .menu--main .dropdown-item {
+    display: block;
+    padding: 0.55rem 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #212529;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    text-align: center;
+    -webkit-transition: color 0.25s ease, background-color 0.25s ease;
+    transition: color 0.25s ease, background-color 0.25s ease;
+  }
+  .menu--main .dropdown-item:hover, .menu--main .dropdown-item:focus {
+    color: #360675;
+    background: transparent;
+  }
+  .menu--main .dropdown-item.active, .menu--main .dropdown-item:active {
+    color: #360675;
+    background: transparent;
+  }
+}

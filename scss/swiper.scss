@@ -19,7 +19,7 @@
 $lb-diapo-radius: 16px !default;
 $lb-diapo-shadow: 0 10px 30px rgba(0, 0, 0, 0.12) !default;
 $lb-diapo-nav-size: 44px !default;
-$lb-diapo-caption-max: 62ch !default;
+$lb-diapo-caption-max: none !default;
 $lb-diapo-caption-pad: 1.5rem 2rem !default;
 $lb-diapo-caption-pad-sm: 1rem 1.25rem !default;
 $lb-diapo-ease: cubic-bezier(0.22, 1, 0.36, 1) !default;
@@ -468,4 +468,20 @@ $lb-diapo-ease: cubic-bezier(0.22, 1, 0.36, 1) !default;
     width: fit-content;
     max-width: 100%;
   }
+}
+
+.lb-slide__caption {
+
+  &--left {
+    text-align: left;
+  }
+
+  &--center {
+    text-align: center;
+  }
+
+  &--right {
+    text-align: right;
+  }
+
 }

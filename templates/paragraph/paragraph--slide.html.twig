@@ -3,6 +3,8 @@
 {% set has_title = content.field_title is defined and content.field_title|render|striptags|trim != '' %}
 {% set has_texte = content.field_texte is defined and content.field_texte|render|striptags|trim != '' %}
 {% set has_link = content.field_link is defined and content.field_link|render|striptags|trim != '' %}
+{% set text_position = paragraph.field_text_position.value|default('left') %}
+
 
 <div{{ attributes.addClass('lb-slide', 'swiper-slide') }}>
   <figure class="lb-slide__figure">
@@ -16,7 +18,7 @@
     </div>
 
     {% if has_title or has_texte or has_link %}
-      <figcaption class="lb-slide__caption">
+      <figcaption class="lb-slide__caption lb-slide__caption--{{ text_position }}">
 
         {% if has_title %}
           <h3 class="lb-slide__title">

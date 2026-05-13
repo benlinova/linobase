@@ -1,0 +1,15 @@
+:root {
+  --lb-space-section: clamp(3rem, 6vw, 6rem);
+  --lb-space-section-sm: clamp(2rem, 4vw, 4rem);
+  --lb-space-block: clamp(1.5rem, 3vw, 3rem);
+}
+
+.node__content {
+
+  > .field--name-field-paragraphe.field__items,
+  > .field--name-field-paragraphe > .field__items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--lb-space-section, clamp(3rem, 6vw, 6rem));
+  }
+}
