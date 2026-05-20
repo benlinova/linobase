@@ -115,4 +115,14 @@ function linobase_preprocess_html(array &$variables)
     $variables['#attached']['library'][] = 'linobase/global-linova';
     $variables['#attached']['library'][] = 'linobase/klaro';
   }
+
+
+
+  // ajout de la classe has-paragraphs sur le body si le node utilise field_paragraph
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if ($node instanceof \Drupal\node\Entity\Node) {
+    if ($node->hasField('field_paragraphe') && !$node->get('field_paragraphe')->isEmpty()) {
+      $variables['attributes']['class'][] = 'has-paragraphs';
+    }
+  }
 }

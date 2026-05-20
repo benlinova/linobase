@@ -9,7 +9,6 @@
 {% set mobile_order = paragraph.field_mobile_order.value ?? 'normal' %}
 {% set vertical_align = paragraph.field_vertical_align.value ?? 'start' %}
 
-{# Largeurs Bootstrap selon le ratio #}
 {% set left_col_class = 'col-12 col-lg-6' %}
 {% set right_col_class = 'col-12 col-lg-6' %}
 
@@ -21,7 +20,6 @@
   {% set right_col_class = 'col-12 col-lg-4' %}
 {% endif %}
 
-{# Ordre mobile #}
 {% set left_order_class = '' %}
 {% set right_order_class = '' %}
 
@@ -30,7 +28,6 @@
   {% set right_order_class = 'order-1 order-lg-2' %}
 {% endif %}
 
-{# Alignement vertical #}
 {% set row_align_class = 'align-items-start' %}
 {% if vertical_align == 'center' %}
   {% set row_align_class = 'align-items-center' %}
@@ -39,17 +36,19 @@
 {% endif %}
 
 {{ attach_library('linobase/component.colonnes') }}
-<div{{ attributes.addClass('paragraph', 'paragraph--type--colonnes', 'c-columns', 'ratio-' ~ ratio) }}>
-  <div class="row g-4 {{ row_align_class }}">
-    <div class="{{ left_col_class }} {{ left_order_class }}">
-      <div class="c-columns__col c-columns__col--left">
-        {{ content.field_col_left }}
-      </div>
-    </div>
 
-    <div class="{{ right_col_class }} {{ right_order_class }}">
-      <div class="c-columns__col c-columns__col--right">
-        {{ content.field_col_right }}
+<div{{ attributes.addClass('paragraph', 'paragraph--type--colonnes', 'c-columns', 'ratio-' ~ ratio) }}>
+  <div class="container">
+    <div class="row g-4 {{ row_align_class }}">
+      <div class="{{ left_col_class }} {{ left_order_class }}">
+        <div class="c-columns__col c-columns__col--left">
+          {{ content.field_col_left }}
+        </div>
+      </div>
+      <div class="{{ right_col_class }} {{ right_order_class }}">
+        <div class="c-columns__col c-columns__col--right">
+          {{ content.field_col_right }}
+        </div>
       </div>
     </div>
   </div>

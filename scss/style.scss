@@ -153,6 +153,30 @@ div.main-container {
   padding-bottom: 20px;
   padding-top: 20px;
 }
+
+
+// Après
+.layout-content {
+  width: 100%;
+}
+
+body:not(.has-paragraphs) .layout-content {
+  max-width: var(--bs-container-max-width, 1320px);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+body.has-paragraphs .layout-content {
+  padding: 0;
+}
+
+// Avec sidebar
+.layout-content--sidebar {
+  display: flex;
+  flex-wrap: wrap;
+}
 main.main {
 }
 div.sidebar {
@@ -211,7 +235,7 @@ footer.footer,
 }
 .footer-wrapper {
   text-align: center;
-  margin-top: 1vh;
+  padding-top: 1vh;
   background: #262626;
   color: white;
   a {

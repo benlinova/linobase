@@ -1,5 +1,12 @@
 @charset "UTF-8";
-/* assets/scss/components/_cards.scss (ou le fichier compilé de ta lib linobase.cards) */
+/* ============================
+   VARIABLES SCSS & CSS
+   ============================ */
+/* ---- Fonts ---- */
+/* ---- Couleurs ---- */
+/* ---- Typographie ---- */
+/* ---- Espacements ---- */
+/* ---- CKEditor / contenu éditorial ---- */
 /* ---------------------------------------
   Cards (wrapper)
 --------------------------------------- */
@@ -24,7 +31,7 @@
 }
 
 /* ---------------------------------------
-  Grid (wrapper Drupal: field_items)
+  Grid
 --------------------------------------- */
 .cards__grid > .field > .field__items {
   display: grid;
@@ -60,16 +67,16 @@
 }
 
 /* ---------------------------------------
-  Card (base + equal height implicite)
+  Card
 --------------------------------------- */
 .cards__grid > .field > .field__items > .field__item > .card {
   height: 100%;
 }
 
 .card {
-  padding: 1.25rem;
+  padding: 1.5rem;
   border-radius: 1rem;
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.08);
   background: #fff;
   display: -webkit-box;
   display: -ms-flexbox;
@@ -79,21 +86,23 @@
       -ms-flex-direction: column;
           flex-direction: column;
   gap: 0.75rem;
-  -webkit-transition: border-color 0.15s ease, -webkit-transform 0.15s ease, -webkit-box-shadow 0.15s ease;
-  transition: border-color 0.15s ease, -webkit-transform 0.15s ease, -webkit-box-shadow 0.15s ease;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, -webkit-transform 0.15s ease, -webkit-box-shadow 0.15s ease;
+  -webkit-transition: border-color 0.2s ease, background 0.2s ease, -webkit-transform 0.2s ease, -webkit-box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, -webkit-transform 0.2s ease, -webkit-box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease, -webkit-transform 0.2s ease, -webkit-box-shadow 0.2s ease;
 }
 
 .card:hover {
-  -webkit-transform: translateY(-2px);
-          transform: translateY(-2px);
-  -webkit-box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
-          box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
-  border-color: rgba(0, 0, 0, 0.16);
+  -webkit-transform: translateY(-3px);
+          transform: translateY(-3px);
+  -webkit-box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+          box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+  border-color: rgba(0, 0, 0, 0.14);
 }
 
-/* contenu en colonne, lien en bas si présent */
+/* ---------------------------------------
+  Content
+--------------------------------------- */
 .card__content {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -102,11 +111,11 @@
   -webkit-box-direction: normal;
       -ms-flex-direction: column;
           flex-direction: column;
-  gap: 0.5rem;
-  min-width: 0;
+  gap: 0.75rem;
   -webkit-box-flex: 1;
       -ms-flex: 1;
           flex: 1;
+  min-width: 0;
 }
 
 .card__title {
@@ -118,13 +127,6 @@
   margin: 0;
 }
 
-/* neutralise wrappers field */
-.card__text .field,
-.card__link .field,
-.card__media .field {
-  margin: 0;
-}
-
 .card__text p {
   margin: 0;
 }
@@ -133,38 +135,18 @@
   margin-top: auto;
 }
 
-/* CTA default (variant default = style bouton) */
-.cards--default .card__link a {
-  display: -webkit-inline-box;
-  display: -ms-inline-flexbox;
-  display: inline-flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  gap: 0.5rem;
-  font-weight: 600;
-  text-decoration: none;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.75rem;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  -webkit-transition: background 0.15s ease, border-color 0.15s ease, -webkit-transform 0.15s ease;
-  transition: background 0.15s ease, border-color 0.15s ease, -webkit-transform 0.15s ease;
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease, -webkit-transform 0.15s ease;
-}
-
-.cards--default .card__link a:hover {
-  border-color: rgba(0, 0, 0, 0.2);
-  background: rgba(0, 0, 0, 0.03);
-  -webkit-transform: translateY(-1px);
-          transform: translateY(-1px);
+/* Neutralise les wrappers Drupal */
+.card__text .field,
+.card__link .field,
+.card__media .field {
+  margin: 0;
 }
 
 /* ---------------------------------------
-  Media: normalisation (image vs icone)
+  Media
 --------------------------------------- */
 .card__media {
-  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
 }
 
 .card__media--image img {
@@ -177,89 +159,88 @@
   border-radius: 0.75rem;
 }
 
-/* Icône (bundle = "icone") */
+/* Icône */
 .card__media--icone {
-  width: 56px;
-  height: 56px;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.05);
-  display: grid;
-  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 1rem;
+  background: rgba(54, 6, 117, 0.06);
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-transition: background 0.2s ease, -webkit-transform 0.2s ease;
+  transition: background 0.2s ease, -webkit-transform 0.2s ease;
+  transition: background 0.2s ease, transform 0.2s ease;
+  transition: background 0.2s ease, transform 0.2s ease, -webkit-transform 0.2s ease;
+}
+
+.card:hover .card__media--icone {
+  -webkit-transform: translateY(-2px);
+          transform: translateY(-2px);
 }
 
 .card__media--icone img,
 .card__media--icone svg {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   display: block;
 }
 
 /* ---------------------------------------
-  Variant ALT: contenu à gauche / media à droite
+  CTA
 --------------------------------------- */
-.cards--alt .card {
-  -webkit-box-orient: horizontal;
-  -webkit-box-direction: normal;
-      -ms-flex-direction: row;
-          flex-direction: row;
+.card__link a {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
   -webkit-box-align: center;
       -ms-flex-align: center;
           align-items: center;
-  gap: 1.25rem;
-}
-
-.cards--alt .card__content {
-  -webkit-box-flex: 1;
-      -ms-flex: 1;
-          flex: 1;
-}
-
-/* media à droite */
-.cards--alt .card__media {
-  margin-top: 0;
-  margin-left: auto;
-  -ms-flex-negative: 0;
-      flex-shrink: 0;
-}
-
-/* image plus compacte en alt */
-.cards--alt .card__media--image img {
-  max-height: 120px;
-}
-
-/* CTA alt plus sobre (lien texte) */
-.cards--alt .card__link a {
-  display: inline;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  -webkit-transform: none;
-          transform: none;
+  gap: 0.5rem;
+  width: -webkit-fit-content;
+  width: -moz-fit-content;
+  width: fit-content;
+  padding: 0.65rem 1rem;
+  border-radius: 0.75rem;
   text-decoration: none;
   font-weight: 600;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  -webkit-transition: background 0.2s ease, border-color 0.2s ease, -webkit-transform 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, -webkit-transform 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, -webkit-transform 0.2s ease;
 }
 
-.cards--alt .card__link a:hover {
-  text-decoration: underline;
-  background: transparent;
+.card__link a:hover {
+  background: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.18);
+  -webkit-transform: translateY(-1px);
+          transform: translateY(-1px);
 }
 
-/* Mobile: retour colonne */
-@media (max-width: 575px) {
-  .cards--alt .card {
-    -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
-        -ms-flex-direction: column;
-            flex-direction: column;
-    -webkit-box-align: start;
-        -ms-flex-align: start;
-            align-items: flex-start;
-  }
-  .cards--alt .card__media {
-    margin-left: 0;
-  }
-  .cards--alt .card__media--image img {
-    max-height: 180px;
-  }
+/* ---------------------------------------
+  Variant ALT
+--------------------------------------- */
+.cards--alt .card {
+  background: linear-gradient(135deg, rgba(54, 6, 117, 0.05) 0%, rgba(93, 188, 180, 0.08) 100%);
+  border-color: rgba(54, 6, 117, 0.1);
+}
+
+.cards--alt .card:hover {
+  background: linear-gradient(135deg, rgba(54, 6, 117, 0.08) 0%, rgba(93, 188, 180, 0.12) 100%);
+  border-color: rgba(54, 6, 117, 0.18);
+}
+
+.cards--alt .card__media--icone {
+  background: rgba(54, 6, 117, 0.1);
+}
+
+.cards--alt .card__title {
+  color: #360675;
 }

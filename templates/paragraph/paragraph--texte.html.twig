@@ -1,0 +1,14 @@
+{#
+/**
+ * @file
+ * Template for the paragraph "texte".
+ */
+#}
+
+<div{{ attributes.addClass('paragraph', 'paragraph--type--texte', 'c-texte') }}>
+  <div class="container">
+    {% if content.field_texte is not empty %}
+      <div class="c-texte__body">{{ content.field_texte }}</div>
+    {% endif %}
+  </div>
+</div>

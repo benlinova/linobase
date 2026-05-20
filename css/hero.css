@@ -140,6 +140,39 @@
 }
 
 /* Contenu centré */
+.c-hero--centered ul {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 0.75rem;
+  margin: 1.5rem auto;
+  padding: 0;
+  list-style: none;
+}
+.c-hero--centered li {
+  position: relative;
+  padding-left: 1.5rem;
+  text-align: left;
+}
+.c-hero--centered li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  -webkit-transform: translateY(-45%);
+          transform: translateY(-45%);
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #5dbcb4;
+}
 .c-hero--centered {
   text-align: center;
 }

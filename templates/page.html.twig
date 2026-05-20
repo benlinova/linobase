@@ -86,7 +86,7 @@ set footer_classes = ' ' ~
     {% if page.nav_branding or page.nav_main  %}
         <div class="sticky-top">
             <nav class="{{ nav_classes }}">
-                <div class="{{ b5_top_container }} d-flex">
+                <div class="container d-flex">
                     {{ page.nav_branding }}
                     <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse"
                             data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
@@ -124,17 +124,16 @@ set footer_classes = ' ' ~
 
 <main role="main" class="main">
     <a id="main-content" tabindex="-1"></a>{# link is in html.html.twig #}
-
     {%
-  set sidebar_first_classes = (page.sidebar_first and page.sidebar_second) ? 'col-12 col-sm-6 col-lg-3' : 'col-12 col-lg-3'
+    set sidebar_first_classes = (page.sidebar_first and page.sidebar_second) ? 'col-12 col-sm-6 col-lg-3' : 'col-12 col-lg-3'
     %}
 
     {%
-  set sidebar_second_classes = (page.sidebar_first and page.sidebar_second) ? 'col-12 col-sm-6 col-lg-3' : 'col-12 col-lg-3'
+    set sidebar_second_classes = (page.sidebar_first and page.sidebar_second) ? 'col-12 col-sm-6 col-lg-3' : 'col-12 col-lg-3'
     %}
 
     {%
-  set content_classes = (page.sidebar_first and page.sidebar_second) ? 'col-12 col-lg-6' : ((page.sidebar_first or page.sidebar_second) ? 'col-12 col-lg-9' : 'col-12' )
+    set content_classes = (page.sidebar_first and page.sidebar_second) ? 'col-12 col-lg-6' : ((page.sidebar_first or page.sidebar_second) ? 'col-12 col-lg-9' : 'col-12' )
     %}
 
     {% if page.content_full_width %}
@@ -143,11 +142,8 @@ set footer_classes = ' ' ~
         </div>
     {% endif %}
 
-    {% if is_front %}
-        <div class="container-fluid p-0">
-    {% else %}
-        <div class="{{ b5_top_container }}">
-    {% endif %}
+    <div class="layout-content{% if page.sidebar_first or page.sidebar_second %} layout-content--sidebar{% endif %}">
+
    
         <div class="row g-0">
             {% if page.sidebar_first %}
