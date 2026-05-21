@@ -130,7 +130,7 @@ component.timeline:
   css:
     theme:
       css/timeline.css: {}
-  dependencies: 
+  dependencies:
     - linobase/animations      
 component.gallery:
   css:
@@ -139,4 +139,8 @@ component.gallery:
 component.colonnes:
   css:
     theme:
-      css/colonnes.css: {}   
+      css/colonnes.css: {}  
+component.accordion:
+  css:
+    theme:
+      css/accordion.css: {}

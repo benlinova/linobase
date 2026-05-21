@@ -13,8 +13,6 @@
 /* Base */
 .c-hero {
   min-height: clamp(320px, 45vh, 600px);
-  padding-block: clamp(4rem, 8vw, 8rem);
-  padding: calc(1rem * 4) 0;
   font-family: "Outfit", sans-serif;
   color: #360675;
 }

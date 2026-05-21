@@ -1,0 +1,44 @@
+{#
+/**
+ * @file
+ * Theme override for the Accordion paragraph.
+ */
+#}
+
+{{ attach_library('linobase/component.accordion') }}
+
+{%
+  set classes = [
+    'accordion',
+    'paragraph',
+    'paragraph--type--accordion',
+  ]
+%}
+
+<section{{attributes.addClass(classes)}}>
+  <div class="container">
+	{% if content.field_title or content.field_intro %}
+		<div class="accordion__header">
+
+			{% if content.field_title %}
+				<h2 class="accordion__title">
+					{{ content.field_title }}
+				</h2>
+			{% endif %}
+
+			{% if content.field_intro %}
+				<div class="accordion__intro">
+					{{ content.field_intro }}
+				</div>
+			{% endif %}
+
+		</div>
+	{% endif %}
+
+	{% if content.field_accordion_item %}
+		<div class="accordion__items">
+			{{ content.field_accordion_item }}
+		</div>
+	{% endif %}
+  </div>
+</section>
