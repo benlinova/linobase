@@ -1,0 +1,20 @@
+{% set classes = [
+  'paragraph',
+  'c-form',
+  'py-section'
+] %}
+
+{% set section_attributes = attributes.addClass(classes) %}
+
+{% if paragraph.field_html_id.value %}
+	{% set section_attributes = section_attributes.setAttribute('id', paragraph.field_html_id.value) %}
+{% endif %}
+
+<section{{section_attributes}}>
+
+  <div class="container">
+    {% if content.field_formulaire is not empty %}
+      <div class="c-form__body">{{ content.field_formulaire}}</div>
+    {% endif %}
+  </div>
+</section>

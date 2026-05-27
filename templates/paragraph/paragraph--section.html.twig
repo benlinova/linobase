@@ -9,7 +9,14 @@
   {{ attach_library('linobase/animations') }}
 {% endif %}
 
-<section{{ attributes.addClass(['paragraph','c-section', has_bg ? 'c-section--bg' : 'c-section--plain', pid]) }}>
+{% set section_attributes = attributes.addClass(['paragraph','c-section', has_bg ? 'c-section--bg' : 'c-section--plain', pid]) %}
+
+
+{% if paragraph.field_html_id.value %}
+	{% set section_attributes = section_attributes.setAttribute('id', paragraph.field_html_id.value) %}
+{% endif %}
+
+<section{{ section_attributes }}>
 
   {% if has_bg %}
     {{ content.field_image|add_class('c-section__bg parallax') }}

@@ -3,7 +3,14 @@
 
 {% set variant = paragraph.field_cta_variant.value ?: 'default' %}
 
-<section{{ attributes.addClass(['cta', 'cta--' ~ variant]) }}>
+{% set section_attributes = attributes.addClass(['cta', 'cta--' ~ variant]) %}
+
+
+{% if paragraph.field_html_id.value %}
+	{% set section_attributes = section_attributes.setAttribute('id', paragraph.field_html_id.value) %}
+{% endif %}
+
+<section{{ section_attributes }}>
   <div class="cta__inner container">
 
     <div class="cta__content">

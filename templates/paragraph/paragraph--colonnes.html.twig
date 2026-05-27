@@ -37,7 +37,19 @@
 
 {{ attach_library('linobase/component.colonnes') }}
 
-<div{{ attributes.addClass('paragraph', 'paragraph--type--colonnes', 'c-columns', 'ratio-' ~ ratio) }}>
+{% set classes = [
+'paragraph', 'paragraph--type--colonnes', 'c-columns', 'ratio-' ~ ratio)
+
+] %}
+
+{% set section_attributes = attributes.addClass(classes) %}
+
+{% if paragraph.field_html_id.value %}
+	{% set section_attributes = section_attributes.setAttribute('id', paragraph.field_html_id.value) %}
+{% endif %}
+
+<section {{section_attributes}}>
+
   <div class="container">
     <div class="row g-4 {{ row_align_class }}">
       <div class="{{ left_col_class }} {{ left_order_class }}">
@@ -52,4 +64,4 @@
       </div>
     </div>
   </div>
-</div>
+</section>

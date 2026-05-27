@@ -6,7 +6,15 @@
 ] %}
 {{ attach_library('linobase/component.cards') }}
 
-<section{{ attributes.addClass(classes) }}>
+
+{% set section_attributes = attributes.addClass(classes) %}
+
+{% if paragraph.field_html_id.value %}
+	{% set section_attributes = section_attributes.setAttribute('id', paragraph.field_html_id.value) %}
+{% endif %}
+
+
+<section{{ section_attributes }}>
   <div class="container">
     <div class="cards__inner">
 

@@ -26,7 +26,13 @@
 {% set has_cta = not paragraph.get('field_cta_primary').isEmpty() %}
 {% set has_points = not paragraph.get('field_points').isEmpty() %}
 
-<section {{ attributes.addClass(classes) }}>
+{% set section_attributes = attributes.addClass(classes) %}
+
+{% if paragraph.field_html_id.value %}
+	{% set section_attributes = section_attributes.setAttribute('id', paragraph.field_html_id.value) %}
+{% endif %}
+
+<section {{ section_attributes }}>
   <div class="c-hero__inner container">
     <div class="c-hero__content">
       {% if has_title %}
