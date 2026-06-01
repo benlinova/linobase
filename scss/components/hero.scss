@@ -5,7 +5,7 @@
 
 /* Base */
 .c-hero {
-  min-height: clamp(320px, 45vh, 600px);
+  min-height: clamp(220px, 45vh, 600px);
   // padding-block: clamp(4rem, 8vw, 8rem);
   // padding: calc(#{$spacing-unit} * 4) 0;
   font-family: $font-primary;
@@ -210,6 +210,10 @@
    ================================================== */
 
 @media (max-width: 768px) {
+  .c-hero {
+    min-height: auto;
+  }
+
   .c-hero,
   .c-hero--default,
   .c-hero--alt,
@@ -224,6 +228,7 @@
 
     .c-hero__media {
       order: -1;
+      flex: 0 1 auto;
       transform: none;
       max-width: 100%;
       margin-left: auto;

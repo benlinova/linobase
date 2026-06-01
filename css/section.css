@@ -2,14 +2,42 @@
 /* ==================================================
    SECTION – Linobase
    ================================================== */
-/* ============================
-   VARIABLES SCSS & CSS
-   ============================ */
-/* ---- Fonts ---- */
-/* ---- Couleurs ---- */
-/* ---- Typographie ---- */
 /* ---- Espacements ---- */
-/* ---- CKEditor / contenu éditorial ---- */
+:root {
+  --lb-color-primary: #360675;
+  --lb-color-secondary: #5dbcb4;
+  --lb-color-success: #28a745;
+  --lb-color-danger: #dc3545;
+  --lb-site-bg: #FFF;
+  --lb-site-color: #212529;
+  --lb-heading-color: #360675;
+  --lb-heading-after-bg: #5dbcb4;
+  --lb-nav-bg: #ffffff;
+  --lb-nav-color: #212529;
+  --lb-nav-link-color: #212529;
+  --lb-nav-link-hover: #360675;
+  --lb-header-bg: #ffffff;
+  --lb-header-color: #212529;
+  --lb-prefooter-bg: #e3e9ec;
+  --lb-prefooter-color: #360675;
+  --lb-footer-bg: #262626;
+  --lb-footer-color: #ffffff;
+  --lb-footer-link: #ffffff;
+  --lb-footer-link-hover: #cccccc;
+  --lb-card-bg: #ffffff;
+  --lb-card-border: rgba(54, 6, 117, 0.1);
+  --lb-content-bg: #ffffff;
+  --lb-wrapper-bg: #f9f9f9;
+  --lb-link-color: #360675;
+  --lb-link-hover: rgb(27.1317073171, 3.0146341463, 58.7853658537);
+  --bs-primary: var(--lb-color-primary);
+  --bs-secondary: var(--lb-color-secondary);
+  --bs-success: var(--lb-color-success);
+  --bs-danger: var(--lb-color-danger);
+  --bs-heading-color: var(--lb-heading-color);
+  --bs-bg-opacity: 1;
+}
+
 .c-section {
   position: relative;
   padding-block: clamp(4rem, 8vw, 8rem);

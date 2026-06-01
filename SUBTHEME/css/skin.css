@@ -1,0 +1,29 @@
+/* Généré depuis scss/skin.scss */
+:root {
+  --lb-color-primary: #360675;
+  --lb-color-secondary: #5dbcb4;
+  --lb-site-bg: #ffffff;
+  --lb-site-color: #212529;
+  --lb-heading-color: #360675;
+  --lb-heading-after-bg: #5dbcb4;
+  --lb-nav-bg: #ffffff;
+  --lb-nav-color: #212529;
+  --lb-nav-link-color: #212529;
+  --lb-nav-link-hover: #360675;
+  --lb-header-bg: #ffffff;
+  --lb-header-color: #212529;
+  --lb-prefooter-bg: #e3e9ec;
+  --lb-prefooter-color: #360675;
+  --lb-footer-bg: #262626;
+  --lb-footer-color: #ffffff;
+  --lb-footer-link: #ffffff;
+  --lb-footer-link-hover: #cccccc;
+  --lb-card-bg: #ffffff;
+  --lb-content-bg: #ffffff;
+  --lb-wrapper-bg: #f9f9f9;
+  --lb-link-color: #360675;
+  --lb-link-hover: #1e0440;
+  --bs-primary: var(--lb-color-primary);
+  --bs-secondary: var(--lb-color-secondary);
+  --bs-heading-color: var(--lb-heading-color);
+}

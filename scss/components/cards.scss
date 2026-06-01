@@ -46,9 +46,14 @@
   }
 }
 
-@media (max-width: 575px) {
-  .cards__grid > .field > .field__items {
+@media (max-width: 767.98px) {
+  .cards--cols-2 .cards__grid > .field > .field__items,
+  .cards--cols-3 .cards__grid > .field > .field__items,
+  .cards--cols-4 .cards__grid > .field > .field__items {
     grid-template-columns: 1fr;
+  }
+  .cards__grid > .field > .field__items {
+    gap: 1rem;
   }
 }
 

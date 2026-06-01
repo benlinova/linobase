@@ -1,49 +1,99 @@
-/* ============================
-   VARIABLES SCSS & CSS
-   ============================ */
+// ---- Fonts ----
+$font-primary:   'Outfit', sans-serif;
+$font-headings:  'Outfit', sans-serif;
 
-/* ---- Fonts ---- */
-$font-primary: 'Outfit', sans-serif;
-$font-headings: 'Outfit', sans-serif; // tu peux mettre une autre font si besoin
+// ---- Couleurs Bootstrap (compilation SCSS) ----
+$primary:   #360675;
+$secondary: #5dbcb4;
+$success:   #28a745;
+$info:      #17a2b8;
+$warning:   #ffc107;
+$danger:    #dc3545;
+$dark:      #212529;
 
-/* ---- Couleurs ---- */
-$primary: #360675; //couleur principale utilisée pour les boutons, titre, liens par défaut, etc...
-$secondary: #5dbcb4;  //couleur clair
-$success:#28a745;
-$info:  #17a2b8;
-$warning:#ffc107;
-$danger:#dc3545;
-// $light:#f8f9fa;
-$dark:#212529;
-
-/* ---- Typographie ---- */
-$body-font-size: 1rem;     // 16px
+// ---- Typographie ----
+$body-font-size:      1rem;
 $heading-line-height: 1.2;
 
 /* ---- Espacements ---- */
 $spacing-unit: 1rem; // unité de base pour marges/paddings
 
-/* ---- CKEditor / contenu éditorial ---- */
-$editor-font-family: $font-primary;
-$editor-font-size: $body-font-size;
-$editor-line-height: 1.65;
-
-$editor-h2-size: 2rem;
-$editor-h3-size: 1.5rem;
-$editor-h4-size: 1.25rem;
-
-$editor-h2-weight: 700;
-$editor-h3-weight: 700;
-$editor-h4-weight: 600;
-
-$editor-h2-margin-top: 2rem;
-$editor-h3-margin-top: 1.5rem;
-$editor-h4-margin-top: 1.25rem;
+// ---- CKEditor ----
+$editor-font-family:           $font-primary;
+$editor-font-size:             $body-font-size;
+$editor-line-height:           1.65;
+$editor-h2-size:               2rem;
+$editor-h3-size:               1.5rem;
+$editor-h4-size:               1.25rem;
+$editor-h2-weight:             700;
+$editor-h3-weight:             700;
+$editor-h4-weight:             600;
+$editor-h2-margin-top:         2rem;
+$editor-h3-margin-top:         1.5rem;
+$editor-h4-margin-top:         1.25rem;
 $editor-heading-margin-bottom: .75rem;
+$editor-link-color:            $primary;
+$editor-link-hover-color:      darken($primary, 12%);
+$editor-blockquote-border:     $secondary;
+$editor-table-border:          #d9dee3;
+$editor-table-striped:         #f7f9fb;
 
-$editor-link-color: $primary;
-$editor-link-hover-color: darken($primary, 12%);
+// ============================
+// CSS CUSTOM PROPERTIES — skinables par sous-thème
+// Pour créer un skin : redéfinir ces variables dans :root de ton sous-thème
+// ============================
+:root {
+  // Couleurs
+  --lb-color-primary:     #{$primary};
+  --lb-color-secondary:   #{$secondary};
+  --lb-color-success:     #{$success};
+  --lb-color-danger:      #{$danger};
 
-$editor-blockquote-border: $secondary;
-$editor-table-border: #d9dee3;
-$editor-table-striped: #f7f9fb;
+  // Fond & texte global
+  --lb-site-bg:           #FFF;
+  --lb-site-color:        #{$dark};
+
+  // Titres
+  --lb-heading-color:     #{$primary};
+  --lb-heading-after-bg:  #{$secondary};
+
+  // Navigation
+  --lb-nav-bg:            #ffffff;
+  --lb-nav-color:         #{$dark};
+  --lb-nav-link-color:    #{$dark};
+  --lb-nav-link-hover:    #{$primary};
+
+  // Header
+  --lb-header-bg:         #ffffff;
+  --lb-header-color:      #{$dark};
+
+  // Pre-footer
+  --lb-prefooter-bg:      #e3e9ec;
+  --lb-prefooter-color:   #{$primary};
+
+  // Footer
+  --lb-footer-bg:         #262626;
+  --lb-footer-color:      #ffffff;
+  --lb-footer-link:       #ffffff;
+  --lb-footer-link-hover: #cccccc;
+
+  // Cards & articles
+  --lb-card-bg:           #ffffff;
+  --lb-card-border:       rgba(#{red($primary)}, #{green($primary)}, #{blue($primary)}, 0.1);
+
+  // Pages sans paragraphs
+  --lb-content-bg:        #ffffff;
+  --lb-wrapper-bg:        #f9f9f9;
+
+  // Liens
+  --lb-link-color:        #{$primary};
+  --lb-link-hover:        #{darken($primary, 12%)};
+
+  // Bootstrap overrides
+  --bs-primary:           var(--lb-color-primary);
+  --bs-secondary:         var(--lb-color-secondary);
+  --bs-success:           var(--lb-color-success);
+  --bs-danger:            var(--lb-color-danger);
+  --bs-heading-color:     var(--lb-heading-color);
+  --bs-bg-opacity:        1;
+}
