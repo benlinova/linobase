@@ -13467,7 +13467,7 @@ body {
   --bs-btn-color: --lb-color-primary;
   --bs-btn-border-color: --lb-nav-color;
   --bs-btn-hover-color: --lb-color-primary;
-  --bs-btn-hover-bg: --lb-color-primary;
+  --bs-btn-hover-bg: var(--lb-color-primary);
   --bs-btn-hover-border-color: --lb-nav-color;
   --bs-btn-focus-shadow-rgb: 49, 132, 253;
   --bs-btn-active-color: #fff;
@@ -13576,8 +13576,8 @@ h2.title, .title.h2 {
 h2.title:before, .title.h2:before, h2.title:after, .title.h2:after {
   content: " ";
   display: block;
-  border-bottom: 2px solid var(-color-primary);
-  background-color: none;
+  border-bottom: 2px solid var(--lb-color-primary);
+  background-color: transparent;
 }
 
 .glightbox-clean .gslide-description {
@@ -13895,7 +13895,7 @@ a.btn {
 .form-actions.webform-actions input[type=submit],
 .btn-primary,
 a.btn-primary {
-  background: linear-gradient(120deg, --lb-color-primary 0%, --lb-color-primary 50%, --lb-color-secondary 50%, --lb-color-secondary 100%);
+  background: linear-gradient(120deg, var(--lb-color-primary) 0%, var(--lb-color-primary) 50%, var(--lb-color-secondary) 50%, var(--lb-color-secondary) 100%);
   background-size: 220% 100%;
   background-position: 0% 50%;
   color: #fff;
@@ -13934,26 +13934,26 @@ a.btn-primary:hover i {
 
 .btn-secondary,
 a.btn-secondary {
-  background: --lb-color-secondary;
+  background: var(--lb-color-secondary);
   color: #fff;
-  border-color: --lb-color-secondary;
+  border-color: var(--lb-color-secondary);
 }
 .btn-secondary:hover,
 a.btn-secondary:hover {
-  background: --lb-color-secondary;
-  border-color: --lb-color-secondary;
+  background: var(--lb-color-secondary);
+  border-color: var(--lb-color-secondary);
   color: #fff;
 }
 
 .btn-outline-primary,
 a.btn-outline-primary {
   background: transparent;
-  color: --lb-color-primary;
-  border-color: --lb-color-primary;
+  color: var(--lb-color-primary);
+  border-color: var(--lb-color-primary);
 }
 .btn-outline-primary:hover,
 a.btn-outline-primary:hover {
-  background: --lb-color-primary;
+  background: var(--lb-color-primary);
   color: #fff;
 }
 
@@ -13967,14 +13967,14 @@ a.btn-lg {
 div#sliding-popup,
 div#sliding-popup .eu-cookie-withdraw-banner,
 .eu-cookie-withdraw-tab {
-  background: --lb-color-primary;
+  background: var(--lb-color-primary);
   padding-top: 10px;
 }
 div#sliding-popup button.button,
 div#sliding-popup .eu-cookie-withdraw-banner button.button,
 .eu-cookie-withdraw-tab button.button {
   background: white;
-  color: --lb-color-primary;
+  color: var(--lb-color-primary);
 }
 div#sliding-popup button.button.decline-button,
 div#sliding-popup .eu-cookie-withdraw-banner button.button.decline-button,
@@ -14149,7 +14149,7 @@ article.node--type-article.node--view-mode-teaser .field--name-field-image:hover
   margin-bottom: 10px;
 }
 .card-metier__title a {
-  color: --lb-color-primary;
+  color: var(--lb-color-primary);
   text-decoration: none;
 }
 .card-metier__content {
@@ -14172,7 +14172,7 @@ article.node--type-article.node--view-mode-teaser .field--name-field-image:hover
           box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
 }
 .card-metier:hover .card-metier__icon svg {
-  fill: --lb-color-primary;
+  fill: var(--lb-color-primary);
 }
 
 .field--name-field-telephone {
@@ -14295,7 +14295,7 @@ a.effect-hover > span:after {
 .effect-hover:before, .effect-hover:after {
   right: 0;
   bottom: 0;
-  background: --lb-color-primary;
+  background: var(--lb-color-primary);
 }
 .effect-hover:before {
   width: 100%;
@@ -14316,7 +14316,7 @@ a.effect-hover > span:after {
 .effect-hover > span:before, .effect-hover > span:after {
   left: 0;
   top: 0;
-  background: --lb-color-primary;
+  background: var(--lb-color-primary);
 }
 .effect-hover > span:before {
   width: 100%;
@@ -14751,7 +14751,7 @@ a.effect-hover > span:after {
 .pre-footer .node--type-information-du-site .field--name-field-adresse {
   margin-top: 1rem;
   font-size: 1.05rem;
-  color: --lb-color-primary;
+  color: var(--lb-color-primary);
 }
 .pre-footer .node--type-information-du-site .field--name-field-adresse i {
   margin-right: 0.5rem;
@@ -14767,7 +14767,7 @@ a.effect-hover > span:after {
 .pre-footer .node--type-information-du-site .paragraph--type--horaires .ms-4 {
   margin-left: 1rem !important;
   font-weight: 700;
-  color: --lb-color-primary;
+  color: var(--lb-color-primary);
 }
 .pre-footer .field--name-field-telephone .btn {
   border-radius: 999px;
