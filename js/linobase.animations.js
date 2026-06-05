@@ -1,6 +1,8 @@
 (function (Drupal, once) {
   Drupal.behaviors.initJSLinobaseAnimations = {
     attach: function (context) {
+      // Au tout début du attach, avant tout le reste
+      document.body.classList.remove("js-loading");
       if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
         return;
       }
@@ -142,7 +144,6 @@
           delay: 0.3,
         });
       });
-
     }, // attach
   };
 })(Drupal, once);

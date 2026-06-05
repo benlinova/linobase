@@ -242,3 +242,16 @@
     transform: none;
   }
 }
+
+/* ==================================================
+   JS LOADING
+   ================================================== */
+body.js-loading {
+  .c-hero__title,
+  .c-hero__text,
+  .c-hero__point,
+  .c-hero__cta,
+  .c-hero__media {
+    opacity: 0;
+  }
+}

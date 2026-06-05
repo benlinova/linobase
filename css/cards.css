@@ -2,10 +2,15 @@
 /* ---- Espacements ---- */
 :root {
   --lb-color-primary: #360675;
+  --lb-color-primary-rgb: 54, 6, 117;
   --lb-color-secondary: #5dbcb4;
+  --lb-color-secondary-rgb: 93, 188, 180;
   --lb-color-success: #28a745;
   --lb-color-danger: #dc3545;
-  --lb-site-bg: #FFF;
+  --lb-font-primary: Outfit, sans-serif;
+  --lb-font-headings: Outfit, sans-serif;
+  --bs-body-font-family: var(--lb-font-primary);
+  --lb-site-bg: #fff;
   --lb-site-color: #212529;
   --lb-heading-color: #360675;
   --lb-heading-after-bg: #5dbcb4;

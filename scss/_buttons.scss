@@ -32,10 +32,10 @@ $lb-btn-line-height: 1.2;
 
   background: linear-gradient(
     120deg,
-    $primary 0%,
-    $primary 50%,
-    $secondary 50%,
-    $secondary 100%
+    --lb-color-primary 0%,
+    --lb-color-primary 50%,
+    --lb-color-secondary 50%,
+    --lb-color-secondary 100%
   );
   background-size: 220% 100%;
   background-position: 0% 50%;
@@ -60,13 +60,13 @@ $lb-btn-line-height: 1.2;
 }
 @mixin btn-secondary {
   
-  background: $secondary;
+  background: --lb-color-secondary;
   color: #fff;
-  border-color: $secondary;
+  border-color: --lb-color-secondary;
 
   &:hover {
-    background: darken($secondary, 8%);
-    border-color: darken($secondary, 8%);
+    background: --lb-color-secondary;
+    border-color: --lb-color-secondary;
     color: #fff;
   }
 }
@@ -75,11 +75,11 @@ $lb-btn-line-height: 1.2;
   
 
   background: transparent;
-  color: $primary;
-  border-color: $primary;
+  color: --lb-color-primary;
+  border-color: --lb-color-primary;
 
   &:hover {
-    background: $primary;
+    background: --lb-color-primary;
     color: #fff;
   }
 }

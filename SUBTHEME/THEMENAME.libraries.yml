@@ -1,9 +1,0 @@
-# Librairie principale du sous-thème
-# Charge le skin CSS par-dessus le thème parent
-skin:
-  version: 1.0
-  css:
-    theme:
-      css/skin.css: {}
-  dependencies:
-    - linobase/global-styling

@@ -1,3 +1,4 @@
+@use "sass:color";
 @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap");
 @import "_variables.scss";
 @import "_buttons.scss";
@@ -14,7 +15,7 @@ $editor-text-color: #212529 !default;
 $editor-bg: #ffffff !default;
 $editor-max-width: auto !default;
 $editor-link-color: $primary !default;
-$editor-link-hover-color: darken($primary, 12%) !default;
+$editor-link-hover-color: color.adjust($primary, $lightness: -12%) !default;
 $editor-blockquote-border: $secondary !default;
 $editor-table-border: #d9dee3 !default;
 $editor-table-striped: #f7f9fb !default;
