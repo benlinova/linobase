@@ -49,12 +49,8 @@ set nav_classes = 'navbar navbar-expand-lg c-main-nav' ~
   (b5_navbar_bg_schema != 'none' ? " bg-#{b5_navbar_bg_schema}" : ' ')
 %}
 
-{%
-set footer_classes = ' ' ~
-  (b5_footer_schema != 'none' ? " footer-#{b5_footer_schema}" : ' ') ~
-  (b5_footer_schema != 'none' ? (b5_footer_schema == 'dark' ? ' text-light' : ' text-dark' ) : ' ') ~
-  (b5_footer_bg_schema != 'none' ? " bg-#{b5_footer_bg_schema}" : ' ')
-%}
+
+
 {% if page.side_collapse  %}
     <div class="side-collapse-wrapper ">
         <button class="collapse-btn-horizontal shadow-lg" data-bs-toggle="collapse" data-bs-target="#sideCollapse" role="button" aria-expanded="false" aria-controls="sideCollapse">
@@ -179,7 +175,7 @@ set footer_classes = ' ' ~
 {% endif %}
 {% if page.footer %}
     <div class="footer-wrapper">
-        <footer class="footer mt-auto {{ footer_classes }}">
+        <footer class="footer mt-auto ">
             <div class="{{ b5_top_container }}">
                 {{ page.footer }}
             </div>

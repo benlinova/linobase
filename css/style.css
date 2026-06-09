@@ -13697,8 +13697,9 @@ footer.footer,
 .footer-wrapper a {
   color: var(--lb-footer-link);
 }
-.footer-wrapper a:hover {
+.footer-wrapper a:hover, .footer-wrapper a:focus, .footer-wrapper a.nav-link.active {
   color: var(--lb-footer-link-hover);
+  text-decoration: underline;
 }
 
 .field--name-field-adresse-texte- {
@@ -14192,7 +14193,7 @@ article.node--type-article.node--view-mode-teaser .field--name-field-image:hover
   padding: 14px 38px;
   text-wrap-mode: nowrap;
   border-radius: 999px;
-  background: var(--bs-success);
+  background: var(--lb-color-secondary);
   color: #212529;
   font-weight: 700;
   line-height: 1.2;

@@ -226,8 +226,9 @@ footer.footer,
   color: var(--lb-footer-color);
   a {
     color: var(--lb-footer-link);
-    &:hover {
+    &:hover,&:focus,&.nav-link.active {
       color: var(--lb-footer-link-hover);
+      text-decoration:underline;
     }
   }
 }
@@ -622,7 +623,7 @@ article.node--type-article {
   text-wrap-mode: nowrap;
   border-radius: 999px;
 
-  background: var(--bs-success);
+  background: var(--lb-color-secondary);
   color: #212529;
 
   font-weight: 700;
