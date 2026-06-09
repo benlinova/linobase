@@ -72,13 +72,13 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: rgba(54, 6, 117, 0.35);
+  background: rgba(var(--lb-color-primary-rgb), 0.35);
 }
 .c-section__content {
   /* lisibilité */
   color: #fff;
   /* effet "cartouche" léger pour confort de lecture */
-  background-color: rgba(54, 6, 117, 0.25);
+  background-color: rgba(var(--lb-color-primary-rgb), 0.25);
   padding: calc(1rem * 1.5);
   border-radius: 0.75rem;
 }
@@ -86,7 +86,7 @@
   /* Quand pas de background : rendu normal */
 }
 .c-section--plain .c-section__content {
-  color: #360675;
+  color: var(--lb-color-primary);
   background-color: transparent;
   padding: 0;
 }

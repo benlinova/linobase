@@ -56,7 +56,7 @@
   padding: calc(#{$spacing-unit} * 2.25) 0;
 
   /* fond primaire adouci (évite le “pavé”) */
-  background-color: rgba($primary, 0.12);
+  background-color: rgba(var(--lb-color-primary-rgb), 0.12);
   color: inherit;
 
   .cta__inner {
@@ -71,25 +71,25 @@
   /* Bouton principal: inversé pour contraste */
   .c-btn--primary {
     background-color: #fff;
-    color: $primary;
+    color: var(--lb-color-primary);
     border-color: transparent;
-    box-shadow: 0 6px 16px rgba($primary, 0.18);
+    box-shadow: 0 6px 16px rgba(var(--lb-color-primary-rgb), 0.18);
 
     &:hover {
       background-color: #fff;
-      color: $primary;
-      box-shadow: 0 8px 20px rgba($primary, 0.24);
+      color: var(--lb-color-primary);
+      box-shadow: 0 8px 20px rgba(var(--lb-color-primary-rgb), 0.24);
     }
   }
 
   /* Bouton secondaire: outline cohérent */
   .c-btn--secondary {
     background-color: transparent;
-    color: $primary;
-    border-color: rgba($primary, 0.35);
+    color: var(--lb-color-primary);
+    border-color: rgba(var(--lb-color-primary-rgb), 0.35);
 
     &:hover {
-      background-color: rgba($primary, 0.08);
+      background-color: rgba(var(--lb-color-primary-rgb), 0.08);
       box-shadow: none;
     }
   }

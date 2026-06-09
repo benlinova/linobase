@@ -164,7 +164,7 @@
 
   border-radius: 1rem;
 
-  background: rgba($primary, .06);
+  background: rgba(var(--lb-color-primary-rgb), .06);
 
   display: flex;
   align-items: center;
@@ -228,27 +228,27 @@
 .cards--alt .card {
   background: linear-gradient(
     135deg,
-    rgba($primary, .05) 0%,
-    rgba($secondary, .08) 100%
+    rgba(var(--lb-color-primary-rgb), .05) 0%,
+    rgba(var(--lb-color-secondary-rgb), .08) 100%
   );
 
-  border-color: rgba($primary, .10);
+  border-color: rgba(var(--lb-color-primary-rgb), .10);
 }
 
 .cards--alt .card:hover {
   background: linear-gradient(
     135deg,
-    rgba($primary, .08) 0%,
-    rgba($secondary, .12) 100%
+    rgba(var(--lb-color-primary-rgb), .08) 0%,
+    rgba(var(--lb-color-secondary-rgb), .12) 100%
   );
 
-  border-color: rgba($primary, .18);
+  border-color: rgba(var(--lb-color-primary-rgb), .18);
 }
 
 .cards--alt .card__media--icone {
-  background: rgba($primary, .10);
+  background: rgba(var(--lb-color-primary-rgb), .10);
 }
 
 .cards--alt .card__title {
-  color: $primary;
+  color: var(--lb-color-primary);
 }

@@ -84,7 +84,7 @@
   /* moins imposant */
   padding: calc(1rem * 2.25) 0;
   /* fond primaire adouci (évite le “pavé”) */
-  background-color: rgba(54, 6, 117, 0.12);
+  background-color: rgba(var(--lb-color-primary-rgb), 0.12);
   color: inherit;
 }
 .cta--primary .cta__inner {
@@ -99,27 +99,27 @@
 }
 .cta--primary .c-btn--primary {
   background-color: #fff;
-  color: #360675;
+  color: var(--lb-color-primary);
   border-color: transparent;
-  -webkit-box-shadow: 0 6px 16px rgba(54, 6, 117, 0.18);
-          box-shadow: 0 6px 16px rgba(54, 6, 117, 0.18);
+  -webkit-box-shadow: 0 6px 16px rgba(var(--lb-color-primary-rgb), 0.18);
+          box-shadow: 0 6px 16px rgba(var(--lb-color-primary-rgb), 0.18);
 }
 .cta--primary .c-btn--primary:hover {
   background-color: #fff;
-  color: #360675;
-  -webkit-box-shadow: 0 8px 20px rgba(54, 6, 117, 0.24);
-          box-shadow: 0 8px 20px rgba(54, 6, 117, 0.24);
+  color: var(--lb-color-primary);
+  -webkit-box-shadow: 0 8px 20px rgba(var(--lb-color-primary-rgb), 0.24);
+          box-shadow: 0 8px 20px rgba(var(--lb-color-primary-rgb), 0.24);
 }
 .cta--primary {
   /* Bouton secondaire: outline cohérent */
 }
 .cta--primary .c-btn--secondary {
   background-color: transparent;
-  color: #360675;
-  border-color: rgba(54, 6, 117, 0.35);
+  color: var(--lb-color-primary);
+  border-color: rgba(var(--lb-color-primary-rgb), 0.35);
 }
 .cta--primary .c-btn--secondary:hover {
-  background-color: rgba(54, 6, 117, 0.08);
+  background-color: rgba(var(--lb-color-primary-rgb), 0.08);
   -webkit-box-shadow: none;
           box-shadow: none;
 }

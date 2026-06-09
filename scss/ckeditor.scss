@@ -14,9 +14,9 @@
 $editor-text-color: #212529 !default;
 $editor-bg: #ffffff !default;
 $editor-max-width: auto !default;
-$editor-link-color: $primary !default;
-$editor-link-hover-color: color.adjust($primary, $lightness: -12%) !default;
-$editor-blockquote-border: $secondary !default;
+$editor-link-color: var(--lb-color-primary) !default;
+$editor-link-hover-color: color.adjust(var(--lb-color-primary), $lightness: -12%) !default;
+$editor-blockquote-border: var(--lb-color-secondary) !default;
 $editor-table-border: #d9dee3 !default;
 $editor-table-striped: #f7f9fb !default;
 
@@ -79,7 +79,7 @@ $editor-table-cell-padding: .65rem .8rem !default;
   h2,
   h3,
   h4 {
-    color: $primary;
+    color: var(--lb-color-primary);
     line-height: $editor-heading-line-height;
 
     a {

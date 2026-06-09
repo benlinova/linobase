@@ -11,7 +11,7 @@
 .c-keyfigures {
  margin-top: calc(#{$spacing-unit} * 2);
   padding: calc(#{$spacing-unit} * 2.25) 0;
-  background-color: rgba($primary, 0.04);
+  background-color: rgba(var(--lb-color-primary-rgb), 0.04);
 
   .c-keyfigures__header {
     text-align: center;
@@ -95,7 +95,7 @@
   width: 56px;
   height: 56px;
   border-radius: 999px;
-  background: rgba($primary, 0.08);
+  background: rgba(var(--lb-color-primary-rgb), 0.08);
 
   display: grid;
   place-items: center;
@@ -124,7 +124,7 @@
   font-size: clamp(2rem, 3.5vw, 2.75rem);
   font-weight: 700;
   line-height: 1;
-  color: $primary;
+  color: var(--lb-color-primary);
 }
 
 /* Suffixe (% € + ans…) */

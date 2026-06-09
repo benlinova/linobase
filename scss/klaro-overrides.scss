@@ -46,7 +46,7 @@
             text-decoration: underline;
 
             &:hover {
-              color: $secondary;
+              color: var(--lb-color-secondary);
             }
           }
 
@@ -71,15 +71,15 @@
               border-color: rgba(0, 0, 0, .18);
 
               &:hover {
-                border-color: $primary;
+                border-color: var(--lb-color-primary);
               }
             }
 
-            /* Bouton "C'est bon." (accept) — dans ton HTML: cm-btn-success */
+            /* Bouton "C'est bon." (accept) —  cm-btn-success */
             .cm-btn-success {
-              background: $primary;
-              border-color: $primary;
-              color: #fff;
+              background: var(--lb-color-primary);
+              border-color: var(--lb-color-primary);
+              color: #5f5252;
 
               &:hover {
                 filter: brightness(1.05);

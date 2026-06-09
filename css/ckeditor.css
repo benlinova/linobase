@@ -1,21 +1,87 @@
 @charset "UTF-8";
 @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap");
-/* ============================
-   VARIABLES SCSS & CSS
-   ============================ */
-/* ---- Fonts ---- */
-/* ---- Couleurs ---- */
-/* ---- Typographie ---- */
 /* ---- Espacements ---- */
-/* ---- CKEditor / contenu éditorial ---- */
-/* ============================
-   VARIABLES SCSS & CSS
-   ============================ */
-/* ---- Fonts ---- */
-/* ---- Couleurs ---- */
-/* ---- Typographie ---- */
+:root {
+  --lb-color-primary: #360675;
+  --lb-color-primary-rgb: 54, 6, 117;
+  --lb-color-secondary: #5dbcb4;
+  --lb-color-secondary-rgb: 93, 188, 180;
+  --lb-color-success: #28a745;
+  --lb-color-danger: #dc3545;
+  --lb-font-primary: Outfit, sans-serif;
+  --lb-font-headings: Outfit, sans-serif;
+  --bs-body-font-family: var(--lb-font-primary);
+  --lb-site-bg: #fff;
+  --lb-site-color: #212529;
+  --lb-heading-color: #360675;
+  --lb-heading-after-bg: #5dbcb4;
+  --lb-nav-bg: #ffffff;
+  --lb-nav-color: #212529;
+  --lb-nav-link-color: #212529;
+  --lb-nav-link-hover: #360675;
+  --lb-header-bg: #ffffff;
+  --lb-header-color: #212529;
+  --lb-prefooter-bg: #e3e9ec;
+  --lb-prefooter-color: #360675;
+  --lb-footer-bg: #262626;
+  --lb-footer-color: #ffffff;
+  --lb-footer-link: #ffffff;
+  --lb-footer-link-hover: #cccccc;
+  --lb-card-bg: #ffffff;
+  --lb-card-border: rgba(54, 6, 117, 0.1);
+  --lb-content-bg: #ffffff;
+  --lb-wrapper-bg: #f9f9f9;
+  --lb-link-color: #360675;
+  --lb-link-hover: rgb(27.1317073171, 3.0146341463, 58.7853658537);
+  --bs-primary: var(--lb-color-primary);
+  --bs-secondary: var(--lb-color-secondary);
+  --bs-success: var(--lb-color-success);
+  --bs-danger: var(--lb-color-danger);
+  --bs-heading-color: var(--lb-heading-color);
+  --bs-bg-opacity: 1;
+}
+
 /* ---- Espacements ---- */
-/* ---- CKEditor / contenu éditorial ---- */
+:root {
+  --lb-color-primary: #360675;
+  --lb-color-primary-rgb: 54, 6, 117;
+  --lb-color-secondary: #5dbcb4;
+  --lb-color-secondary-rgb: 93, 188, 180;
+  --lb-color-success: #28a745;
+  --lb-color-danger: #dc3545;
+  --lb-font-primary: Outfit, sans-serif;
+  --lb-font-headings: Outfit, sans-serif;
+  --bs-body-font-family: var(--lb-font-primary);
+  --lb-site-bg: #fff;
+  --lb-site-color: #212529;
+  --lb-heading-color: #360675;
+  --lb-heading-after-bg: #5dbcb4;
+  --lb-nav-bg: #ffffff;
+  --lb-nav-color: #212529;
+  --lb-nav-link-color: #212529;
+  --lb-nav-link-hover: #360675;
+  --lb-header-bg: #ffffff;
+  --lb-header-color: #212529;
+  --lb-prefooter-bg: #e3e9ec;
+  --lb-prefooter-color: #360675;
+  --lb-footer-bg: #262626;
+  --lb-footer-color: #ffffff;
+  --lb-footer-link: #ffffff;
+  --lb-footer-link-hover: #cccccc;
+  --lb-card-bg: #ffffff;
+  --lb-card-border: rgba(54, 6, 117, 0.1);
+  --lb-content-bg: #ffffff;
+  --lb-wrapper-bg: #f9f9f9;
+  --lb-link-color: #360675;
+  --lb-link-hover: rgb(27.1317073171, 3.0146341463, 58.7853658537);
+  --bs-primary: var(--lb-color-primary);
+  --bs-secondary: var(--lb-color-secondary);
+  --bs-success: var(--lb-color-success);
+  --bs-danger: var(--lb-color-danger);
+  --bs-heading-color: var(--lb-heading-color);
+  --bs-bg-opacity: 1;
+}
+
 /*
 Fichier permettant un affichage optimisé de CKEditor notamment lors de la création
 et modification d'un contenu si le thème du site est sélectionné.
@@ -38,6 +104,16 @@ Mettre ici les éléments spécifiques aux dialogues / UI admin.
 }
 .modal-body.ui-dialog-content {
   overflow: visible !important;
+}
+
+/* ==========================================================================
+   Base typography
+   ========================================================================== */
+body {
+  font-family: var(--lb-font-primary);
+  font-size: 1rem;
+  color: var(--lb-site-color);
+  background-color: var(--lb-site-bg);
 }
 
 /* ============================
@@ -69,28 +145,28 @@ Mettre ici les éléments spécifiques aux dialogues / UI admin.
 .ck-content h2 {
   font-family: "Outfit", sans-serif;
   line-height: 1.2;
-  color: #360675;
+  color: var(--lb-color-primary);
   font-size: clamp(1.25rem, 4vw, 2rem);
   font-weight: 700;
 }
 .ck-content h3 {
   font-family: "Outfit", sans-serif;
   line-height: 1.2;
-  color: #360675;
+  color: var(--lb-color-primary);
   font-size: 1.5rem;
   font-weight: 700;
 }
 .ck-content h4 {
   font-family: "Outfit", sans-serif;
   line-height: 1.2;
-  color: #360675;
+  color: var(--lb-color-primary);
   font-size: 1.25rem;
   font-weight: 600;
 }
 .ck-content h2,
 .ck-content h3,
 .ck-content h4 {
-  color: #360675;
+  color: var(--lb-color-primary);
   line-height: 1.2;
 }
 .ck-content h2 a,
@@ -187,7 +263,7 @@ Mettre ici les éléments spécifiques aux dialogues / UI admin.
 }
 .ck-content a.btn.btn-primary,
 .ck-content .btn.btn-primary {
-  background: linear-gradient(120deg, #360675 0%, #360675 50%, #5dbcb4 50%, #5dbcb4 100%);
+  background: linear-gradient(120deg, var(--lb-color-primary) 0%, var(--lb-color-primary) 50%, var(--lb-color-secondary) 50%, var(--lb-color-secondary) 100%);
   background-size: 220% 100%;
   background-position: 0% 50%;
   color: #fff;
@@ -211,25 +287,25 @@ Mettre ici les éléments spécifiques aux dialogues / UI admin.
 }
 .ck-content a.btn.btn-secondary,
 .ck-content .btn.btn-secondary {
-  background: #5dbcb4;
+  background: var(--lb-color-secondary);
   color: #fff;
-  border-color: #5dbcb4;
+  border-color: var(--lb-color-secondary);
 }
 .ck-content a.btn.btn-secondary:hover,
 .ck-content .btn.btn-secondary:hover {
-  background: rgb(70.2768558952, 169.9231441048, 161.5318777293);
-  border-color: rgb(70.2768558952, 169.9231441048, 161.5318777293);
+  background: var(--lb-color-secondary);
+  border-color: var(--lb-color-secondary);
   color: #fff;
 }
 .ck-content a.btn.btn-outline-primary,
 .ck-content .btn.btn-outline-primary {
   background: transparent;
-  color: #360675;
-  border-color: #360675;
+  color: var(--lb-color-primary);
+  border-color: var(--lb-color-primary);
 }
 .ck-content a.btn.btn-outline-primary:hover,
 .ck-content .btn.btn-outline-primary:hover {
-  background: #360675;
+  background: var(--lb-color-primary);
   color: #fff;
 }
 .ck-content .text-center {

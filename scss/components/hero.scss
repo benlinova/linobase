@@ -9,7 +9,7 @@
   // padding-block: clamp(4rem, 8vw, 8rem);
   // padding: calc(#{$spacing-unit} * 4) 0;
   font-family: $font-primary;
-  color: $primary;
+  color: var(--lb-color-primary);
 
   &__inner {
     display: flex;
@@ -62,7 +62,7 @@
     height: 0.35rem;
     margin-top: calc(#{$spacing-unit} * 0.75);
     border-radius: 999px;
-    background-color: $secondary;
+    background-color: var(--lb-color-secondary);
   }
 
   &__text {
@@ -76,7 +76,7 @@
     padding: 0;
     margin: 0 0 calc(#{$spacing-unit} * 2.25);
     margin-bottom: calc(#{$spacing-unit} * 2.25);
-    background-color: rgba($secondary, 0.08);
+    background-color: rgba(var(--lb-color-secondary-rgb), 0.08);
     padding: calc(#{$spacing-unit} * 1.25);
     border-radius: 0.75rem;
     li {
@@ -92,7 +92,7 @@
         width: 0.5em;
         height: 0.5em;
         border-radius: 50%;
-        background-color: $secondary;
+        background-color: var(--lb-color-secondary);
       }
     }
   }
@@ -152,7 +152,7 @@
       width: 0.45rem;
       height: 0.45rem;
       border-radius: 50%;
-      background: $secondary;
+      background: var(--lb-color-secondary);
     }
   }
   text-align: center;

@@ -13789,7 +13789,7 @@ div.social-links ul.linkicon li a {
 div.social-links ul.linkicon li a:hover {
   -webkit-transform: translateY(-2px);
           transform: translateY(-2px);
-  color: #5dbcb4;
+  color: var(--lb-color-secondary);
   -webkit-box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
           box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
 }
@@ -14141,7 +14141,7 @@ article.node--type-article.node--view-mode-teaser .field--name-field-image:hover
 .card-metier__icon svg {
   width: 100px;
   height: 100px;
-  fill: #5dbcb4;
+  fill: var(--lb-color-secondary);
   -webkit-transition: all 0.25s ease;
   transition: all 0.25s ease;
 }

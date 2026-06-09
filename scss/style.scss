@@ -312,7 +312,7 @@ div.social-links {
           background-color 0.2s ease;
         &:hover {
           transform: translateY(-2px);
-          color: $secondary;
+          color: var(--lb-color-secondary);
 
           box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
         }
@@ -574,7 +574,7 @@ article.node--type-article {
     svg {
       width: 100px;
       height: 100px;
-      fill: $secondary;
+      fill: var(--lb-color-secondary);
       transition: all 0.25s ease;
     }
   }
