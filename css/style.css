@@ -13464,11 +13464,11 @@ body {
 .color-inverse .btn-primary,
 .color-inverse a.btn-primary {
   --bs-btn-bg: white;
-  --bs-btn-color: --lb-color-primary;
-  --bs-btn-border-color: --lb-nav-color;
-  --bs-btn-hover-color: --lb-color-primary;
+  --bs-btn-color: var(--lb-color-primary);
+  --bs-btn-border-color: var(--lb-nav-color);
+  --bs-btn-hover-color: var(--lb-color-primary);
   --bs-btn-hover-bg: var(--lb-color-primary);
-  --bs-btn-hover-border-color: --lb-nav-color;
+  --bs-btn-hover-border-color: var(--lb-nav-color);
   --bs-btn-focus-shadow-rgb: 49, 132, 253;
   --bs-btn-active-color: #fff;
   --bs-btn-active-bg: #0a58ca;
@@ -14337,127 +14337,7 @@ a.effect-hover > span:after {
 }
 
 /*** GOOGLE REVIEWS ***/
-.block-googlereviews {
-  color: white;
-}
-.block-googlereviews a {
-  color: white;
-  text-decoration: none;
-}
-
-/* ==============================
-   NOTE GLOBALE
-   ============================== */
-.googlereviews-ratings-container {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-      -ms-flex-direction: column;
-          flex-direction: column;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  text-align: center;
-  gap: 0.75rem;
-  margin-bottom: 2rem;
-}
-.googlereviews-ratings-container .googlereviews-ratings-header {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  gap: 0.6rem;
-}
-.googlereviews-ratings-container .rating-source-logo {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
-}
-.googlereviews-ratings-container .google-logo-svg {
-  width: 24px;
-  height: 24px;
-  fill: white;
-}
-.googlereviews-ratings-container .rating-source-label {
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  opacity: 0.9;
-}
-.googlereviews-ratings-container .rating-container {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-      -ms-flex-direction: column;
-          flex-direction: column;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  gap: 0.4rem;
-}
-.googlereviews-ratings-container .rating-value {
-  font-size: clamp(2.4rem, 4vw, 3.4rem);
-  font-weight: 700;
-  line-height: 1;
-  color: white;
-}
-.googlereviews-ratings-container .stars-wrapper {
-  position: relative;
-  width: 138px;
-  height: 26px;
-}
-.googlereviews-ratings-container .stars-wrapper svg {
-  display: block;
-}
-.googlereviews-ratings-container .stars-wrapper .stars-background,
-.googlereviews-ratings-container .stars-wrapper .stars-foreground {
-  position: absolute;
-  top: 0;
-  left: 0;
-}
-.googlereviews-ratings-container .rating-summary {
-  font-size: 0.95rem;
-  opacity: 0.85;
-}
-.googlereviews-ratings-container .total-reviews {
-  margin-top: 0.25rem;
-}
-.googlereviews-ratings-container .reviews-link {
-  display: -webkit-inline-box;
-  display: -ms-inline-flexbox;
-  display: inline-flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
-  padding-bottom: 2px;
-  font-weight: 600;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
-  -webkit-transition: border-color 0.2s ease, opacity 0.2s ease;
-  transition: border-color 0.2s ease, opacity 0.2s ease;
-}
-.googlereviews-ratings-container .reviews-link:hover, .googlereviews-ratings-container .reviews-link:focus {
-  opacity: 1;
-  border-color: rgba(255, 255, 255, 0.8);
-}
-
-/* ==============================
-   LISTE DES AVIS
-   ============================== */
+/*** GOOGLE REVIEWS ***/
 .block-googlereviews {
   color: white;
 }

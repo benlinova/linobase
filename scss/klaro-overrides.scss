@@ -74,12 +74,11 @@
                 border-color: var(--lb-color-primary);
               }
             }
-
             /* Bouton "C'est bon." (accept) —  cm-btn-success */
             .cm-btn-success {
               background: var(--lb-color-primary);
               border-color: var(--lb-color-primary);
-              color: #5f5252;
+              color: white;
 
               &:hover {
                 filter: brightness(1.05);
@@ -102,6 +101,9 @@
         width: auto;
         max-width: none;
       }
+       .cm-btn {
+        width: 100%;
+       }
     }
   }
 }

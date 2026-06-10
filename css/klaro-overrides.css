@@ -1,12 +1,45 @@
 @charset "UTF-8";
-/* ============================
-   VARIABLES SCSS & CSS
-   ============================ */
-/* ---- Fonts ---- */
-/* ---- Couleurs ---- */
-/* ---- Typographie ---- */
 /* ---- Espacements ---- */
-/* ---- CKEditor / contenu éditorial ---- */
+:root {
+  --lb-color-primary: #360675;
+  --lb-color-primary-rgb: 54, 6, 117;
+  --lb-color-secondary: #5dbcb4;
+  --lb-color-secondary-rgb: 93, 188, 180;
+  --lb-color-success: #28a745;
+  --lb-color-danger: #dc3545;
+  --lb-font-primary: Outfit, sans-serif;
+  --lb-font-headings: Outfit, sans-serif;
+  --bs-body-font-family: var(--lb-font-primary);
+  --lb-site-bg: #fff;
+  --lb-site-color: #212529;
+  --lb-heading-color: #360675;
+  --lb-heading-after-bg: #5dbcb4;
+  --lb-nav-bg: #ffffff;
+  --lb-nav-color: #212529;
+  --lb-nav-link-color: #212529;
+  --lb-nav-link-hover: #360675;
+  --lb-header-bg: #ffffff;
+  --lb-header-color: #212529;
+  --lb-prefooter-bg: #e3e9ec;
+  --lb-prefooter-color: #360675;
+  --lb-footer-bg: #262626;
+  --lb-footer-color: #ffffff;
+  --lb-footer-link: #ffffff;
+  --lb-footer-link-hover: #cccccc;
+  --lb-card-bg: #ffffff;
+  --lb-card-border: rgba(54, 6, 117, 0.1);
+  --lb-content-bg: #ffffff;
+  --lb-wrapper-bg: #f9f9f9;
+  --lb-link-color: #360675;
+  --lb-link-hover: rgb(27.1317073171, 3.0146341463, 58.7853658537);
+  --bs-primary: var(--lb-color-primary);
+  --bs-secondary: var(--lb-color-secondary);
+  --bs-success: var(--lb-color-success);
+  --bs-danger: var(--lb-color-danger);
+  --bs-heading-color: var(--lb-heading-color);
+  --bs-bg-opacity: 1;
+}
+
 #klaro .klaro .cookie-notice {
   position: fixed;
   right: 16px;
@@ -50,7 +83,7 @@
   text-decoration: underline;
 }
 #klaro .klaro .cookie-notice .cn-body .cn-ok .cn-learn-more:hover {
-  color: #5dbcb4;
+  color: var(--lb-color-secondary);
 }
 #klaro .klaro .cookie-notice .cn-body .cn-ok .cn-buttons {
   display: grid;
@@ -74,15 +107,15 @@
   border-color: rgba(0, 0, 0, 0.18);
 }
 #klaro .klaro .cookie-notice .cn-body .cn-ok .cn-buttons .cn-decline:hover {
-  border-color: #360675;
+  border-color: var(--lb-color-primary);
 }
 #klaro .klaro .cookie-notice .cn-body .cn-ok .cn-buttons {
-  /* Bouton "C'est bon." (accept) — dans ton HTML: cm-btn-success */
+  /* Bouton "C'est bon." (accept) —  cm-btn-success */
 }
 #klaro .klaro .cookie-notice .cn-body .cn-ok .cn-buttons .cm-btn-success {
-  background: #360675;
-  border-color: #360675;
-  color: #fff;
+  background: var(--lb-color-primary);
+  border-color: var(--lb-color-primary);
+  color: white;
 }
 #klaro .klaro .cookie-notice .cn-body .cn-ok .cn-buttons .cm-btn-success:hover {
   -webkit-filter: brightness(1.05);
@@ -96,5 +129,8 @@
     bottom: 10px;
     width: auto;
     max-width: none;
+  }
+  #klaro .klaro .cm-btn {
+    width: 100%;
   }
 }
